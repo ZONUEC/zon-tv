@@ -22,7 +22,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(70% 50% at 85% 0%,#163f55 0%,rgba(6,13,28,0) 60%),radial-gradient(60% 40% at 0% 100%,#18306e 0%,rgba(6,13,28,0) 60%),var(--bg);color:var(--ink);font:17px/1.6 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-img{max-width:100%}
+img{max-width:100%;height:auto}
 .wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -90,7 +90,7 @@ h1 em{font-style:normal;color:var(--mint)}
 .shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .shot img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-@media(max-width:800px){.feat{grid-template-columns:minmax(0,1fr)}.feat:nth-child(even) .shot,.feat:nth-child(even) .duo{order:0}}
+@media(max-width:800px){.duo{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:minmax(0,1fr)}.feat:nth-child(even) .shot,.feat:nth-child(even) .duo{order:0}}
 </style>
 <section class="feats" aria-label="المميزات">
   <div class="feat">
@@ -157,6 +157,7 @@ ol b{display:block;font-size:19px}
 ol span{color:var(--mute)}
 code{direction:ltr;unicode-bidi:isolate;background:rgba(232,195,122,.14);color:var(--gold);padding:2px 10px;border-radius:8px;font-family:inherit;font-weight:600;overflow-wrap:anywhere}
 .pane[hidden]{display:none}
+ol li img{grid-column:1/-1;display:block;width:100%;border-radius:12px;border:1px solid var(--line);margin-top:6px}
 .notice{margin-top:14px;color:var(--mute);font-size:15px}
 </style>
 <section class="steps" id="how">
@@ -168,9 +169,9 @@ code{direction:ltr;unicode-bidi:isolate;background:rgba(232,195,122,.14);color:v
     <button role="tab" aria-selected="false" data-p="p4">سامسونج وإل جي</button>
   </div>
   <div class="pane" id="p1"><ol>
-    <li><div><b>ثبّت Downloader</b><span>من متجر جوجل في التلفزيون. مجاني.</span></div></li>
-    <li><div><b>اكتب الكود</b><span>افتح Downloader واكتب <code>3206962</code> واضغط Go. التحميل يبدأ على طول.</span></div></li>
-    <li><div><b>وافق على التثبيت</b><span>إذا سألك التلفزيون تسمح بالتثبيت، وافق مرة وحدة. وإذا طلع تحذير Play Protect اختر "التثبيت على أي حال".</span></div></li>
+    <li><div><b>ثبّت Downloader</b><span>من متجر جوجل في التلفزيون. مجاني.</span></div><img src="shots/dl1.jpg" alt="ابحث عن Downloader في المتجر واضغط Install" loading="lazy" width="1280" height="720"></li>
+    <li><div><b>اكتب الكود</b><span>افتح Downloader واكتب <code>3206962</code> واضغط Go. التحميل يبدأ على طول.</span></div><img src="shots/dl2.jpg" alt="اكتب الكود 3206962 في خانة Enter a URL ثم اضغط Go" loading="lazy" width="1280" height="720"></li>
+    <li><div><b>وافق على التثبيت</b><span>إذا سألك التلفزيون تسمح بالتثبيت، وافق مرة وحدة. وإذا طلع تحذير Play Protect اختر "التثبيت على أي حال".</span></div><img src="shots/dl3.jpg" alt="اضغط Install، وإذا طلع تحذير اختر Install anyway" loading="lazy" width="1280" height="720"></li>
     <li><div><b>افتح ZON TV واختر مدينتك</b><span>والتحديثات الجاية توصلك من داخل التطبيق بزر "حدّث الآن".</span></div></li>
   </ol></div>
   <div class="pane" id="p2" hidden><ol>
@@ -188,7 +189,7 @@ code{direction:ltr;unicode-bidi:isolate;background:rgba(232,195,122,.14);color:v
     <li><div><b>اكتب الرابط</b><span><code>zonuec.github.io/zon-tv/app</code></span></div></li>
     <li><div><b>احفظه في المفضلة</b><span>عشان يفتح معك بضغطة كل مرة.</span></div></li>
   </ol></div>
-  <p class="notice">التطبيق ما يجمع أي بيانات عنك. القنوات والشعارات والتطبيقات ملك لأصحابها، والبث من مصادرها الرسمية. الخلفيات من ويكيميديا كومنز بتراخيص مفتوحة.</p>
+  <p class="notice">الصور توضيحية، وشكل الشاشة قد يختلف شوي حسب جهازك. التطبيق ما يجمع أي بيانات عنك. القنوات والشعارات والتطبيقات ملك لأصحابها، والبث من مصادرها الرسمية. الخلفيات من ويكيميديا كومنز بتراخيص مفتوحة.</p>
 </section>
 
 <style>
