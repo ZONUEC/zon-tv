@@ -2,6 +2,7 @@
 and writes small JSON files the TV app reads. Runs on GitHub Actions on a schedule,
 so TVs never talk to these services directly (old TVs fail on many HTTPS sites)."""
 import json
+import re
 import os
 import sys
 import urllib.request
@@ -87,6 +88,40 @@ def trends():
     return {"updated": datetime.now(timezone.utc).isoformat(), "items": items[:15]}
 
 
+CHANNELS = {
+    "makkah": "@saudiqurantv",
+    "madinah": "channel/UCROKYPep-UuODNwyipe6JMw",
+    "ekhbariya": "@SaudiNewsTV",
+    "saudi": "@SaudiChannelOne",
+    "arabiya": "@AlArabiya",
+    "sbc": "channel/UCfG0mfIwxrZn1MjsA994oAg",
+    "quranradio": "@QuranRadioKSA",
+}
+YT_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+    "Accept-Language": "ar,en;q=0.8",
+    "Cookie": "CONSENT=YES+1; SOCS=CAI",
+}
+
+
+def live_ids():
+    out = {}
+    for key, path in CHANNELS.items():
+        try:
+            req = urllib.request.Request(f"https://www.youtube.com/{path}/live", headers=YT_HEADERS)
+            html = urllib.request.urlopen(req, timeout=25).read().decode("utf-8", "ignore")
+        except Exception as e:
+            print("live failed", key, e)
+            continue
+        m = re.search(r'<link rel="canonical" href="https://www\.youtube\.com/watch\?v=([\w-]{11})"', html)
+        is_live = '"isLiveNow":true' in html or '"isLive":true' in html
+        if m and is_live:
+            t = re.search(r'<meta name="title" content="([^"]*)"', html)
+            out[key] = {"v": m.group(1), "t": t.group(1) if t else ""}
+        print("live", key, out.get(key, {}).get("v", "-"), "live" if is_live else "not live")
+    return {"updated": datetime.now(timezone.utc).isoformat(), "live": out}
+
+
 def write(name, obj):
     with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
@@ -97,6 +132,10 @@ if __name__ == "__main__":
         write("matches.json", matches())
     except SystemExit as e:
         print("matches skipped:", e)
+    try:
+        write("live.json", live_ids())
+    except Exception as e:
+        print("live skipped:", e)
     try:
         write("trends.json", trends())
     except Exception as e:
