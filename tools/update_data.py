@@ -95,8 +95,7 @@ CHANNELS = {
     "saudi": "@SaudiChannelOne",
     "arabiya": "@AlArabiya",
     "sbc": "channel/UCfG0mfIwxrZn1MjsA994oAg",
-    "quranradio": "@QuranRadioKSA",
-}
+    }
 YT_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
     "Accept-Language": "ar,en;q=0.8",
@@ -113,11 +112,20 @@ def live_ids():
         except Exception as e:
             print("live failed", key, e)
             continue
-        m = re.search(r'<link rel="canonical" href="https://www\.youtube\.com/watch\?v=([\w-]{11})"', html)
+        vid = None
+        for pat in (r'"videoDetails":\{"videoId":"([\w-]{11})"',
+                    r'<link rel="canonical" href="https://www\.youtube\.com/watch\?v=([\w-]{11})"',
+                    r'<meta property="og:url" content="https://www\.youtube\.com/watch\?v=([\w-]{11})"'):
+            m = re.search(pat, html)
+            if m:
+                vid = m.group(1)
+                break
         is_live = '"isLiveNow":true' in html or '"isLive":true' in html
-        if m and is_live:
+        if vid and is_live:
             t = re.search(r'<meta name="title" content="([^"]*)"', html)
-            out[key] = {"v": m.group(1), "t": t.group(1) if t else ""}
+            out[key] = {"v": vid, "t": t.group(1) if t else ""}
+        title = re.search(r"<title>([^<]*)</title>", html)
+        print("page", key, title.group(1)[:80] if title else "", "| canon:", (re.search(r'rel="canonical" href="([^"]+)"', html) or [None, ""])[1])
         print("live", key, out.get(key, {}).get("v", "-"), "live" if is_live else "not live")
     return {"updated": datetime.now(timezone.utc).isoformat(), "live": out}
 
