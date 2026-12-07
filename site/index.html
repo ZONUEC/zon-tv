@@ -26,6 +26,10 @@ h1{margin:0;font-size:clamp(38px,5vw,62px);line-height:1.08;letter-spacing:-.02e
 .dl{display:inline-flex;align-items:center;gap:14px;background:var(--mint);color:#06191b;text-decoration:none;font-weight:700;font-size:clamp(20px,2vw,24px);padding:18px 34px;border-radius:999px;box-shadow:0 14px 40px rgba(95,227,192,.28);transition:transform .2s}
 .dl:hover,.dl:focus-visible{transform:translateY(-2px);outline:3px solid #fff;outline-offset:3px}
 .dl svg{width:28px;height:28px}
+.code{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;background:var(--card);border:1px solid rgba(95,227,192,.35);border-radius:20px;padding:14px 22px;width:fit-content;max-width:100%}
+.code span{color:var(--mute);font-size:16px}
+.code b{color:var(--ink)}
+.code strong{direction:ltr;font-size:clamp(34px,4vw,46px);font-weight:700;letter-spacing:.08em;color:var(--mint);line-height:1.1}
 .sub{margin-top:14px;color:var(--mute);font-size:15px}
 .sub a{color:var(--gold)}
 .tv{position:relative}
@@ -71,6 +75,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;flex-wr
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
       <span id="dlt">حمّل التطبيق</span>
     </a>
+    <div class="code" id="code"><span>على التلفزيون؟ افتح <b>Downloader</b> واكتب الكود</span><strong class="num">3206962</strong></div>
     <div class="sub" id="sub">لتلفزيونات أندرويد وجوجل TV · عندك سامسونج أو إل جي؟ <a href="app/">افتح نسخة الويب</a></div>
   </div>
   <div class="tv">
@@ -96,8 +101,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;flex-wr
   </div>
   <div class="pane" id="p1"><ol>
     <li><div><b>ثبّت Downloader</b><span>افتح متجر جوجل في التلفزيون، ابحث عن Downloader وثبّته. مجاني.</span></div></li>
-    <li><div><b>اكتب الرابط</b><span>افتح Downloader واكتب: <code>zonuec.github.io/zon-tv</code> واضغط Go.</span></div></li>
-    <li><div><b>اضغط زر التحميل</b><span>إذا سألك التلفزيون تسمح بالتثبيت من Downloader، وافق مرة وحدة.</span></div></li>
+    <li><div><b>اكتب الكود</b><span>افتح Downloader واكتب الكود <code>3206962</code> واضغط Go. التحميل يبدأ على طول.</span></div></li>
+    <li><div><b>وافق على التثبيت</b><span>إذا سألك التلفزيون تسمح بالتثبيت من Downloader، وافق مرة وحدة.</span></div></li>
     <li><div><b>ثبّت وافتح</b><span>تلقى ZON TV في قائمة تطبيقاتك.</span></div></li>
   </ol></div>
   <div class="pane" id="p2" hidden><ol>
@@ -127,7 +132,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;flex-wr
 {
 const ua=navigator.userAgent;
 const tizen=/Tizen|SMART-TV|SamsungBrowser.*TV/i.test(ua),webos=/Web0S|webOS|NetCast/i.test(ua);
-if(tizen||webos){const d=document.getElementById("dl");d.href="app/";document.getElementById("dlt").textContent="افتح ZON TV";document.getElementById("sub").textContent="تلفزيونك يشغّل نسخة الويب مباشرة.";}
+if(tizen||webos){document.getElementById("code").hidden=true;const d=document.getElementById("dl");d.href="app/";document.getElementById("dlt").textContent="افتح ZON TV";document.getElementById("sub").textContent="تلفزيونك يشغّل نسخة الويب مباشرة.";}
 const tabs=[...document.querySelectorAll("[role=tab]")];
 tabs.forEach(b=>b.addEventListener("click",()=>{tabs.forEach(x=>{x.setAttribute("aria-selected",String(x===b));document.getElementById(x.dataset.p).hidden=x!==b})}));
 if(tizen||webos)tabs[3].click();
