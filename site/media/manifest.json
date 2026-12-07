@@ -66,17 +66,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Masjid_al-Haram_2022.jpg"
  },
  {
-  "id": "makkah5",
-  "cat": "makkah",
-  "kind": "image",
-  "file": "makkah5.jpg",
-  "thumb": "makkah5_t.jpg",
-  "title": "Night view of Khana Kaba, Makkah Mukarma - panoramio",
-  "author": "Najamuddin Shahwani",
-  "license": "CC BY 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Night_view_of_Khana_Kaba%2C_Makkah_Mukarma_-_panoramio.jpg"
- },
- {
   "id": "madinah1",
   "cat": "madinah",
   "kind": "image",
@@ -207,5 +196,38 @@
   "author": "Jorge Láscar from Australia",
   "license": "CC BY 2.0",
   "source": "https://commons.wikimedia.org/wiki/File:View_of_the_camels_from_the_top_of_the_sand_dune_%2812465156114%29.jpg"
+ },
+ {
+  "id": "adhan1",
+  "cat": "adhan",
+  "kind": "audio",
+  "file": "adhan1.mp3",
+  "thumb": "",
+  "title": "Beautiful adhan",
+  "author": "Adam-synagda",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg"
+ },
+ {
+  "id": "adhan2",
+  "cat": "adhan",
+  "kind": "audio",
+  "file": "adhan2.mp3",
+  "thumb": "",
+  "title": "The Adhan - Muslim Call to Prayer - Aaqib Azeez",
+  "author": "Atcovi",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3"
+ },
+ {
+  "id": "adhan3",
+  "cat": "adhan",
+  "kind": "audio",
+  "file": "adhan3.mp3",
+  "thumb": "",
+  "title": "Azan",
+  "author": "Andrewler",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Azan.ogg"
  }
 ]
