@@ -13,7 +13,6 @@ M = [
     ("makkah2", "makkah", "v", "Great Mosque of Mecca (4k video) - May 27, 2014.webm", 5),
     ("makkah3", "makkah", "v", "Makkah Al-Mukarramah -Kaaba- Ramadan 2016.webm", 10),
     ("makkah4", "makkah", "i", "Masjid al-Haram 2022.jpg", 0),
-    ("makkah5", "makkah", "i", "Night view of Khana Kaba, Makkah Mukarma - panoramio.jpg", 0),
     ("madinah1", "madinah", "i", "Wide shot of the Green Dome at The Prophet's Mosque (Al Masjid-e-Nabawi).jpg", 0),
     ("madinah2", "madinah", "i", "Al-Masjid An-Nabawi (Bird's Eye View).jpg", 0),
     ("madinah3", "madinah", "i", "Masjid Al Nabawi (17948287651).jpg", 0),
@@ -26,6 +25,9 @@ M = [
     ("saudi3", "saudi", "i", "Al Ula (6708183213).jpg", 0),
     ("saudi4", "saudi", "i", "Clouds above the sand (8398897171).jpg", 0),
     ("saudi5", "saudi", "i", "View of the camels from the top of the sand dune (12465156114).jpg", 0),
+    ("adhan1", "adhan", "a", "Beautiful adhan.ogg", 0),
+    ("adhan2", "adhan", "a", "The Adhan - Muslim Call to Prayer - Aaqib Azeez.mp3", 0),
+    ("adhan3", "adhan", "a", "Azan.ogg", 0),
 ]
 
 
@@ -60,7 +62,11 @@ for mid, cat, kind, title, start in M:
         ii = d["query"]["pages"][0]["imageinfo"][0]
         md = ii.get("extmetadata", {})
         src = os.path.join("/tmp", mid + "_src")
-        if kind == "v":
+        if kind == "a":
+            download(ii["url"], src)
+            ff("-i", src, "-vn", "-ac", "1", "-ar", "44100", "-b:a", "96k", f"{OUT}/{mid}.mp3")
+            file = f"{mid}.mp3"
+        elif kind == "v":
             download(ii["url"], src)
             ff("-ss", str(start), "-i", src, "-t", "20", "-an",
                "-vf", "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,fps=25",
@@ -76,7 +82,7 @@ for mid, cat, kind, title, start in M:
             file = f"{mid}.jpg"
         os.remove(src)
         manifest.append({
-            "id": mid, "cat": cat, "kind": "video" if kind == "v" else "image", "file": file, "thumb": f"{mid}_t.jpg",
+            "id": mid, "cat": cat, "kind": {"v": "video", "a": "audio"}.get(kind, "image"), "file": file, "thumb": "" if kind == "a" else f"{mid}_t.jpg",
             "title": title.rsplit(".", 1)[0], "author": clean(md.get("Artist", {}).get("value"))[:80],
             "license": clean(md.get("LicenseShortName", {}).get("value")),
             "source": "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(title.replace(" ", "_")),
