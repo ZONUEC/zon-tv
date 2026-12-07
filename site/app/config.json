@@ -1,14 +1,12 @@
 {
  "live": {
   "makkah": {
-   "yt": "UCos52azQNBgW63_9uDJoPDA",
-   "n": "الحرم المكي",
-   "q": "قناة القرآن الكريم السعودية بث مباشر"
+   "h": "saudiqurantv",
+   "n": "الحرم المكي"
   },
   "madinah": {
    "yt": "UCROKYPep-UuODNwyipe6JMw",
-   "n": "الحرم النبوي",
-   "q": "قناة السنة النبوية بث مباشر"
+   "n": "الحرم النبوي"
   }
  },
  "radio": {
@@ -21,61 +19,42 @@
    "c": "أخبار",
    "col": "#123f4a",
    "logo": "mic",
-   "q": "قناة الإخبارية السعودية بث مباشر"
+   "h": "SaudiNewsTV"
   },
   {
-   "n": "السعودية الأولى",
+   "n": "السعودية",
    "c": "القناة العامة",
    "col": "#14382c",
    "logo": "palm",
-   "h": "saudichannelone",
-   "q": "القناة السعودية الأولى بث مباشر"
+   "h": "SaudiChannelOne"
   },
   {
    "n": "القرآن الكريم",
    "c": "بث الحرم المكي",
    "col": "#2a2418",
    "logo": "kaaba",
-   "yt": "UCos52azQNBgW63_9uDJoPDA",
-   "q": "قناة القرآن الكريم السعودية بث مباشر"
+   "h": "saudiqurantv"
   },
   {
    "n": "السنة النبوية",
    "c": "بث الحرم النبوي",
    "col": "#103325",
    "logo": "dome",
-   "yt": "UCROKYPep-UuODNwyipe6JMw",
-   "q": "قناة السنة النبوية بث مباشر"
+   "yt": "UCROKYPep-UuODNwyipe6JMw"
   },
   {
    "n": "العربية",
    "c": "أخبار",
    "col": "#3a1c22",
    "logo": "tower",
-   "yt": "UCahpxixMCwoANAftn6IxkTg",
-   "q": "قناة العربية بث مباشر"
+   "h": "AlArabiya"
   },
   {
    "n": "SBC",
    "c": "منوعات",
    "col": "#1c2c45",
    "logo": "screen",
-   "yt": "UCfG0mfIwxrZn1MjsA994oAg",
-   "q": "قناة SBC بث مباشر"
-  },
-  {
-   "n": "روتانا دراما",
-   "c": "مسلسلات",
-   "col": "#3a1f24",
-   "logo": "clap",
-   "q": "روتانا دراما بث مباشر"
-  },
-  {
-   "n": "MBC1",
-   "c": "مسلسلات وبرامج",
-   "col": "#262a36",
-   "logo": "reel",
-   "q": "MBC1 بث مباشر"
+   "yt": "UCfG0mfIwxrZn1MjsA994oAg"
   }
  ]
 }

@@ -56,6 +56,7 @@ public class MainActivity extends Activity {
     private final Handler ui = new Handler(Looper.getMainLooper());
     private boolean usingLocal = false;
     private MediaPlayer player;
+    private String uaInfo = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -78,6 +79,7 @@ public class MainActivity extends Activity {
         s.setUseWideViewPort(true);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
         s.setUserAgentString(s.getUserAgentString() + " ZONTV/" + versionName());
+        uaInfo = s.getUserAgentString();
 
         web.addJavascriptInterface(new Bridge(), "ZON");
         web.setWebChromeClient(new WebChromeClient());
@@ -392,17 +394,19 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void playYouTube(String json) {
+        public void openInApp(String url, String mode) {
             ui.post(() -> {
-                try {
-                    JSONObject o = new JSONObject(json);
-                    Intent i = new Intent(MainActivity.this, PlayerActivity.class);
-                    i.putExtra("id", o.optString("id"));
-                    i.putExtra("h", o.optString("h"));
-                    i.putExtra("q", o.optString("q"));
-                    startActivity(i);
-                } catch (Exception ignored) { }
+                if (url == null || !(url.startsWith("https://") || url.startsWith("http://"))) return;
+                Intent i = new Intent(MainActivity.this, PlayerActivity.class);
+                i.putExtra("u", url);
+                i.putExtra("mode", mode == null ? "page" : mode);
+                startActivity(i);
             });
+        }
+
+        @JavascriptInterface
+        public String webInfo() {
+            return uaInfo;
         }
 
         @JavascriptInterface
