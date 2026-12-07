@@ -19,4 +19,6 @@ for q in sys.argv[1].split("|"):
             continue
         if kind == "v" and w < 1000:
             continue
-        print(f"{p['title']} | {w}x{h} | {lic} | {ii.get('duration','')}")
+        import re as _re
+        art = _re.sub("<[^>]+>", "", (md.get("Artist") or {}).get("value", ""))[:40]
+        print(f"{p['title']} | {w}x{h} | {lic} | {ii.get('duration','')} | {art}")
