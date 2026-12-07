@@ -531,23 +531,29 @@ const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 function openLink(url){if(N&&N.openUrl)N.openUrl(url);else window.open(url,"_blank","noopener")}
 const q=s=>"https://www.youtube.com/results?search_query="+encodeURIComponent(s);
 function ytSearch(s){if(N&&N.ytSearch)N.ytSearch(s);else openLink(q(s))}
-const liveUrl=src=>src.yt?"https://m.youtube.com/channel/"+src.yt+"/live":src.h?"https://m.youtube.com/@"+src.h+"/live":"";
+const ytPath=src=>src.yt?"channel/"+src.yt:src.h?"@"+src.h:"";
+let LIVEIDS={};
 function inApp(url,mode){if(N&&N.openInApp){N.openInApp(url,mode);return true}return false}
-function play(src){if(!src)return;const u=liveUrl(src);if(u&&inApp(u,"live"))return;if(u){openLink(u.replace("m.youtube","www.youtube"));return}if(src.url)openLink(src.url);else if(src.q)ytSearch(src.q)}
+function findLive(html){if(!html)return null;const m=html.match(/"videoDetails":\{"videoId":"([\w-]{11})"/)||html.match(/rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/);if(!m)return null;if(/"isUpcoming":true/.test(html))return null;return /"isLiveNow":true|"isLive":true/.test(html)?m[1]:null}
+async function resolveLive(src){const p=ytPath(src);if(p){const id=findLive(await getText("https://www.youtube.com/"+p+"/live"));if(id)return id;if(src.h&&src.yt){const id2=findLive(await getText("https://www.youtube.com/@"+src.h+"/live"));if(id2)return id2}}const s=src.k&&LIVEIDS[src.k];return s?s.v:null}
+let playing=false;
+async function play(src){if(!src||playing)return;playing=true;toast("⏳ جاري فتح البث…");let id=null;try{id=await resolveLive(src)}catch(e){}playing=false;$("toast").classList.remove("show");
+ if(id){const vn=+(String(VERSION).split(".")[2]||0);if(vn>=8?inApp(id,"yt"):inApp("https://m.youtube.com/watch?v="+id,"live"))return;openLink("https://www.youtube.com/watch?v="+id);return}
+ if(!N){openLink("https://www.youtube.com/"+ytPath(src)+"/live");return}
+ toast("📡 "+esc(src.n||"القناة")+" ما تبث مباشر الحين، جرّب بعد شوي")}
 if(N)document.documentElement.classList.add("native");
 
 /* ---------- config (remote, editable without app update) ---------- */
 const CONFIG_URL="https://zonuec.github.io/zon-tv/app/config.json";
 let CFG={
- live:{makkah:{h:"saudiqurantv",n:"الحرم المكي"},madinah:{yt:"UCROKYPep-UuODNwyipe6JMw",n:"الحرم النبوي"}},
+ live:{makkah:{k:"makkah",yt:"UCos52azQNBgW63_9uDJoPDA",h:"saudiqurantv",n:"الحرم المكي"},madinah:{k:"madinah",yt:"UCROKYPep-UuODNwyipe6JMw",n:"الحرم النبوي"}},
  radio:{url:"",q:"إذاعة القرآن الكريم من الرياض بث مباشر"},
  channels:[
-  {n:"الإخبارية",c:"أخبار",col:"#123f4a",logo:"mic",h:"SaudiNewsTV"},
-  {n:"السعودية",c:"القناة العامة",col:"#14382c",logo:"palm",h:"SaudiChannelOne"},
-  {n:"القرآن الكريم",c:"بث الحرم المكي",col:"#2a2418",logo:"kaaba",h:"saudiqurantv"},
-  {n:"السنة النبوية",c:"بث الحرم النبوي",col:"#103325",logo:"dome",yt:"UCROKYPep-UuODNwyipe6JMw"},
-  {n:"العربية",c:"أخبار",col:"#3a1c22",logo:"tower",h:"AlArabiya"},
-  {n:"SBC",c:"منوعات",col:"#1c2c45",logo:"screen",yt:"UCfG0mfIwxrZn1MjsA994oAg"}
+  {k:"ekhbariya",n:"الإخبارية",c:"أخبار",col:"#123f4a",logo:"mic",h:"SaudiNewsTV"},
+  {k:"makkah",n:"القرآن الكريم",c:"بث الحرم المكي",col:"#2a2418",logo:"kaaba",yt:"UCos52azQNBgW63_9uDJoPDA",h:"saudiqurantv"},
+  {k:"madinah",n:"السنة النبوية",c:"بث الحرم النبوي",col:"#103325",logo:"dome",yt:"UCROKYPep-UuODNwyipe6JMw"},
+  {k:"arabiya",n:"العربية",c:"أخبار",col:"#3a1c22",logo:"tower",yt:"UCahpxixMCwoANAftn6IxkTg"},
+  {k:"saudi",n:"السعودية",c:"القناة العامة",col:"#14382c",logo:"palm",yt:"UC2mWeEHv9IY6i74okFMkGPw"}
  ]
 };
 getJSON(CONFIG_URL+"?t="+Date.now()).then(c=>{if(c&&typeof c==="object"){CFG=Object.assign(CFG,c);if(ovKind==="channels")$("ovBody").innerHTML=chView()}});
@@ -616,6 +622,7 @@ function renderWx(){if(!S.weather||!WXD){$("wx").innerHTML="";return}const cur=W
 
 /* ---------- trends (Google Trends RSS, Saudi Arabia) ---------- */
 let TR=[],ti=0,cur=null,trT=null;
+async function loadLiveIds(){const d=await getJSON(DATA+"live.json?t="+Math.floor(nowMs()/300000));if(d&&d.live)LIVEIDS=d.live}
 async function loadTrends(){const d=await getJSON(DATA+"trends.json?t="+Math.floor(nowMs()/600000));if(d&&d.items&&d.items.length){TR=d.items.map(i=>[i.t,i.n||"",i.v||""]);$("topen").hidden=false}}
 function showTrend(){if(!TR.length)return;const b=$("tbody"),t=TR[ti%TR.length],el=document.createElement("div");el.className="ti in";el.innerHTML=`<div class="rk">#${ti%TR.length+1} في السعودية${t[2]?" · "+esc(t[2])+" بحث":""}</div><h4>${esc(t[0])}</h4><p>${esc(t[1])}</p>`;b.appendChild(el);requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove("in")));if(cur){const o=cur;o.classList.add("out");setTimeout(()=>o.remove(),650)}cur=el;const bar=$("tbar");bar.classList.remove("go");void bar.offsetWidth;bar.classList.add("go");ti++}
 function trendOpen(on){$("trend").classList.toggle("hide",!on);$("topen").setAttribute("aria-pressed",String(on));clearInterval(trT);if(on){ti=0;showTrend();trT=setInterval(showTrend,6000)}}
@@ -652,7 +659,7 @@ $("ovBody").addEventListener("click",e=>{const t=e.target;
  const ch=t.closest("[data-ch]");if(ch){e.preventDefault();play(CFG.channels[+ch.dataset.ch]);return}
  if(t.closest("[data-th8]")){e.preventDefault();openTh();return}
  if(t.closest("[data-ext]")){e.preventDefault();openLink(t.closest("[data-ext]").href);return}
- if(t.closest("#rYt")){if(!inApp("https://m.youtube.com/@QuranRadioKSA/live","live"))ytSearch(CFG.radio.q);return}
+ if(t.closest("#rYt")){if(!inApp("https://m.youtube.com/results?search_query="+encodeURIComponent(CFG.radio.q)+"&sp=EgJAAQ%253D%253D","page"))ytSearch(CFG.radio.q);return}
  if(t.closest("#rPlay")){radio(!rOn);$("rPlay")&&$("rPlay").focus();return}
  const tm=t.closest("[data-t]");if(tm){rTimer=+tm.dataset.t;rEnd=rOn&&rTimer?Date.now()+rTimer*60000:0;$("ovBody").innerHTML=radioView();const b=$("ovBody").querySelector(`[data-t="${rTimer}"]`);if(b)b.focus();return}
  const l=t.closest("[data-lg]");if(l){lg=l.dataset.lg;$("ovBody").innerHTML=matchesView();const b=$("ovBody").querySelector(`[data-lg="${lg}"]`);if(b)b.focus()}});
@@ -684,7 +691,7 @@ syncTime();setInterval(syncTime,3600000);
 function fit(){const r=document.documentElement,on=innerWidth/innerHeight>=1.45&&innerWidth>=880,w=document.querySelector(".wrap");r.classList.toggle("tv",on);if(on){const sc=Math.min(innerWidth/1280,innerHeight/720);w.style.transform=`translate(${((innerWidth-1280*sc)/2).toFixed(1)}px,${((innerHeight-720*sc)/2).toFixed(1)}px) scale(${sc.toFixed(4)})`}else w.style.transform="";if(MATCHES)renderMatches()}
 addEventListener("resize",fit);fit();
 tick();setInterval(tick,1000);
-onCity();loadTrends();
+onCity();loadTrends();loadLiveIds();setInterval(loadLiveIds,600000);
 setInterval(loadMatches,120000);setInterval(loadWx,1800000);setInterval(loadTrends,1800000);
 setTimeout(()=>{const f=document.querySelector(".app");if(f)f.focus({preventScroll:true})},300);
 }

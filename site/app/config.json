@@ -1,10 +1,13 @@
 {
  "live": {
   "makkah": {
+   "k": "makkah",
+   "yt": "UCos52azQNBgW63_9uDJoPDA",
    "h": "saudiqurantv",
    "n": "الحرم المكي"
   },
   "madinah": {
+   "k": "madinah",
    "yt": "UCROKYPep-UuODNwyipe6JMw",
    "n": "الحرم النبوي"
   }
@@ -15,6 +18,7 @@
  },
  "channels": [
   {
+   "k": "ekhbariya",
    "n": "الإخبارية",
    "c": "أخبار",
    "col": "#123f4a",
@@ -22,20 +26,16 @@
    "h": "SaudiNewsTV"
   },
   {
-   "n": "السعودية",
-   "c": "القناة العامة",
-   "col": "#14382c",
-   "logo": "palm",
-   "h": "SaudiChannelOne"
-  },
-  {
+   "k": "makkah",
    "n": "القرآن الكريم",
    "c": "بث الحرم المكي",
    "col": "#2a2418",
    "logo": "kaaba",
+   "yt": "UCos52azQNBgW63_9uDJoPDA",
    "h": "saudiqurantv"
   },
   {
+   "k": "madinah",
    "n": "السنة النبوية",
    "c": "بث الحرم النبوي",
    "col": "#103325",
@@ -43,18 +43,20 @@
    "yt": "UCROKYPep-UuODNwyipe6JMw"
   },
   {
+   "k": "arabiya",
    "n": "العربية",
    "c": "أخبار",
    "col": "#3a1c22",
    "logo": "tower",
-   "h": "AlArabiya"
+   "yt": "UCahpxixMCwoANAftn6IxkTg"
   },
   {
-   "n": "SBC",
-   "c": "منوعات",
-   "col": "#1c2c45",
-   "logo": "screen",
-   "yt": "UCfG0mfIwxrZn1MjsA994oAg"
+   "k": "saudi",
+   "n": "السعودية",
+   "c": "القناة العامة",
+   "col": "#14382c",
+   "logo": "palm",
+   "yt": "UC2mWeEHv9IY6i74okFMkGPw"
   }
  ]
 }

@@ -396,7 +396,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void openInApp(String url, String mode) {
             ui.post(() -> {
-                if (url == null || !(url.startsWith("https://") || url.startsWith("http://"))) return;
+                boolean isId = "yt".equals(mode) && url != null && url.matches("[A-Za-z0-9_-]{11}");
+                if (!isId && (url == null || !(url.startsWith("https://") || url.startsWith("http://")))) return;
                 Intent i = new Intent(MainActivity.this, PlayerActivity.class);
                 i.putExtra("u", url);
                 i.putExtra("mode", mode == null ? "page" : mode);
@@ -456,7 +457,12 @@ public class MainActivity extends Activity {
         c.setConnectTimeout(10000);
         c.setReadTimeout(15000);
         c.setInstanceFollowRedirects(true);
-        c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android) ZONTV");
+        if (url.contains("youtube.com")) {
+            c.setRequestProperty("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36");
+            c.setRequestProperty("Cookie", "CONSENT=YES+1; SOCS=CAI");
+        } else {
+            c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android) ZONTV");
+        }
         c.setRequestProperty("Accept-Language", "ar,en;q=0.8");
         int code = c.getResponseCode();
         if (code < 200 || code >= 300) {

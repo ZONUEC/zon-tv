@@ -11,6 +11,7 @@ import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -47,6 +48,8 @@ public class PlayerActivity extends Activity {
     private View customView;
     private WebChromeClient.CustomViewCallback customCallback;
     private boolean liveMode;
+    private boolean ytReady;
+    private String videoId = "";
     private String currentUrl = "";
 
     private final Runnable keepFullscreen = new Runnable() {
@@ -87,7 +90,6 @@ public class PlayerActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
-        s.setUserAgentString("Mozilla/5.0 (Linux; Android 12; Pixel 6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36");
 
         web.setWebChromeClient(new WebChromeClient() {
             @Override
@@ -136,8 +138,13 @@ public class PlayerActivity extends Activity {
         });
 
         String url = getIntent().getStringExtra("u");
-        liveMode = "live".equals(getIntent().getStringExtra("mode"));
+        String mode = getIntent().getStringExtra("mode");
         if (url == null || url.isEmpty()) { finish(); return; }
+        if ("yt".equals(mode)) {
+            playVideo(url);
+            return;
+        }
+        liveMode = "live".equals(mode);
         web.loadUrl(url);
         if (liveMode) {
             ui.postDelayed(keepFullscreen, 1500);
@@ -149,6 +156,37 @@ public class PlayerActivity extends Activity {
                 }
             }, 12000);
         }
+    }
+
+    /** Plays one YouTube video: first the official embedded player, and if the channel blocks embedding, the YouTube page itself. */
+    private void playVideo(String id) {
+        if (!id.matches("[A-Za-z0-9_-]{11}")) { finish(); return; }
+        videoId = id;
+        web.addJavascriptInterface(new Object() {
+            @JavascriptInterface
+            public void ready() { ytReady = true; ui.post(() -> note.setVisibility(View.GONE)); }
+
+            @JavascriptInterface
+            public void fail(String code) { ui.post(() -> openWatchPage()); }
+        }, "ZONP");
+        String html = "<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'>"
+                + "<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#p{position:fixed;top:0;left:0;width:100%;height:100%}</style></head><body><div id='p'></div>"
+                + "<script>function onYouTubeIframeAPIReady(){new YT.Player('p',{width:'100%',height:'100%',videoId:'" + id + "',"
+                + "playerVars:{autoplay:1,controls:1,rel:0,playsinline:1,modestbranding:1},"
+                + "events:{onReady:function(e){try{e.target.unMute();e.target.setVolume(100);e.target.playVideo();}catch(x){}ZONP.ready();},"
+                + "onError:function(e){ZONP.fail(String(e.data));}}});}</script>"
+                + "<script src='https://www.youtube.com/iframe_api'></script></body></html>";
+        web.loadDataWithBaseURL("https://zonuec.github.io/zon-tv/app/", html, "text/html", "utf-8", null);
+        ui.postDelayed(() -> { if (!ytReady) openWatchPage(); }, 15000);
+    }
+
+    private void openWatchPage() {
+        if (liveMode) return;
+        liveMode = true;
+        note.setText("جاري تشغيل البث…");
+        note.setVisibility(View.VISIBLE);
+        web.loadUrl("https://m.youtube.com/watch?v=" + videoId);
+        ui.postDelayed(keepFullscreen, 1500);
     }
 
     /** Keep everything inside this screen; other links (app intents, other sites) are ignored. */
