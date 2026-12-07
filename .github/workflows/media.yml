@@ -1,0 +1,19 @@
+name: Build background media
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: python3 tools/fetch_media.py
+      - name: Commit media
+        run: |
+          git config user.name "ZON TV Media"
+          git config user.email "actions@users.noreply.github.com"
+          git add site/media
+          git commit -m "Background media from Wikimedia Commons" || echo "nothing to commit"
+          git push
