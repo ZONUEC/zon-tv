@@ -1,16 +1,5 @@
 [
  {
-  "id": "fire1",
-  "cat": "fire",
-  "kind": "video",
-  "file": "fire1.mp4",
-  "thumb": "fire1_t.jpg",
-  "title": "Fire آتش 01",
-  "author": "Mostafameraji",
-  "license": "CC0",
-  "source": "https://commons.wikimedia.org/wiki/File:Fire_%D8%A2%D8%AA%D8%B4_01.ogv"
- },
- {
   "id": "fire2",
   "cat": "fire",
   "kind": "video",
@@ -88,17 +77,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Night_view_of_Khana_Kaba%2C_Makkah_Mukarma_-_panoramio.jpg"
  },
  {
-  "id": "makkah6",
-  "cat": "makkah",
-  "kind": "image",
-  "file": "makkah6.jpg",
-  "thumb": "makkah6_t.jpg",
-  "title": "Environs of the Grand Mosque of Makkah, Saudi Arabia, at night (3) (52500934752)",
-  "author": "Richard Mortel from Riyadh, Saudi Arabia",
-  "license": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Environs_of_the_Grand_Mosque_of_Makkah%2C_Saudi_Arabia%2C_at_night_%283%29_%2852500934752%29.jpg"
- },
- {
   "id": "madinah1",
   "cat": "madinah",
   "kind": "image",
@@ -154,17 +132,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Delaneys_Falls.webm"
  },
  {
-  "id": "nature3",
-  "cat": "nature",
-  "kind": "video",
-  "file": "nature3.mp4",
-  "thumb": "nature3_t.jpg",
-  "title": "Rain in Rivne 1",
-  "author": "Ата",
-  "license": "CC0",
-  "source": "https://commons.wikimedia.org/wiki/File:Rain_in_Rivne_1.webm"
- },
- {
   "id": "nature4",
   "cat": "nature",
   "kind": "video",
@@ -174,17 +141,6 @@
   "author": "Joe Mabel on Vimeo as Joe Mabel",
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Waves_crashing_on_rocks_off_Beach_4%2C_Kalaloch_Beach%2C_Washington_01.webm"
- },
- {
-  "id": "nature5",
-  "cat": "nature",
-  "kind": "video",
-  "file": "nature5.mp4",
-  "thumb": "nature5_t.jpg",
-  "title": "Stars over Skull Rock (30233587084)",
-  "author": "Joshua Tree National Park",
-  "license": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Stars_over_Skull_Rock_%2830233587084%29.webm"
  },
  {
   "id": "nature6",

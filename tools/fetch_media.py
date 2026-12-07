@@ -7,7 +7,6 @@ OUT = "site/media"
 UA = {"User-Agent": "ZONTV-media/1.0 (https://github.com/ZONUEC/zon-tv)"}
 M = [
     # id, category, kind, Commons title, start second
-    ("fire1", "fire", "v", "Fire آتش 01.ogv", 2),
     ("fire2", "fire", "v", "Fireplace 1 2021-02-14.webm", 0),
     ("fire3", "fire", "v", "Fire pit 1 2017-11-21.webm", 0),
     ("makkah1", "makkah", "v", "Kaaba at Night (video) - Sep 28, 2016.webm", 5),
@@ -15,15 +14,12 @@ M = [
     ("makkah3", "makkah", "v", "Makkah Al-Mukarramah -Kaaba- Ramadan 2016.webm", 10),
     ("makkah4", "makkah", "i", "Masjid al-Haram 2022.jpg", 0),
     ("makkah5", "makkah", "i", "Night view of Khana Kaba, Makkah Mukarma - panoramio.jpg", 0),
-    ("makkah6", "makkah", "i", "Environs of the Grand Mosque of Makkah, Saudi Arabia, at night (3) (52500934752).jpg", 0),
     ("madinah1", "madinah", "i", "Wide shot of the Green Dome at The Prophet's Mosque (Al Masjid-e-Nabawi).jpg", 0),
     ("madinah2", "madinah", "i", "Al-Masjid An-Nabawi (Bird's Eye View).jpg", 0),
     ("madinah3", "madinah", "i", "Masjid Al Nabawi (17948287651).jpg", 0),
     ("nature1", "nature", "v", "Calmly waving grass and flowers.ogv", 0),
     ("nature2", "nature", "v", "Delaneys Falls.webm", 3),
-    ("nature3", "nature", "v", "Rain in Rivne 1.webm", 2),
     ("nature4", "nature", "v", "Waves crashing on rocks off Beach 4, Kalaloch Beach, Washington 01.webm", 5),
-    ("nature5", "nature", "v", "Stars over Skull Rock (30233587084).webm", 0),
     ("nature6", "nature", "v", "Mojave Desert Sunset (40480403760).webm", 0),
     ("saudi1", "saudi", "i", "Elephant rock, Al-'Ula.jpg", 0),
     ("saudi2", "saudi", "i", "AlUla Hot Air Balloon (2023).jpg", 0),

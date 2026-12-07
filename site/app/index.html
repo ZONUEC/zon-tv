@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZON TV</title>
 <link rel="icon" href="icon.png">
-<script src="bg.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap">
 <style>
@@ -28,7 +27,8 @@ button,select{font:inherit;color:inherit}
 </style>
 </head>
 <body>
-<canvas id="bg" aria-hidden="true"></canvas>
+<div id="bgm" aria-hidden="true"></div>
+<div id="amb" hidden onclick="ambient(false)"><b id="ambT" class="num"></b><span id="ambP"></span><small>اضغط أي زر للرجوع</small></div>
 <div class="wrap">
 
 <style>
@@ -123,23 +123,38 @@ button,select{font:inherit;color:inherit}
 .empty{color:var(--mute);margin:8px 0}
 .mgrid.one{grid-template-columns:minmax(0,1fr)}
 [hidden]{display:none!important}
-#bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;display:none;pointer-events:none}
-html[data-bg=fire] #bg,html[data-bg=makkah] #bg,html[data-bg=nature] #bg{display:block}
+#bgm{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;overflow:hidden;background:#000;display:none}
+#bgm video,#bgm img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+#bgm img{animation:kb 40s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+#bgm::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.15) 40%,rgba(0,0,0,.45))}
+html.hasbg #bgm{display:block}
 .wrap{position:relative;z-index:1}
-html[data-bg=fire] body,html[data-bg=makkah] body,html[data-bg=nature] body{background:#000}
-html[data-bg=fire] .clock,html[data-bg=fire] .pray,html[data-bg=fire] .panel,html[data-bg=makkah] .clock,html[data-bg=makkah] .pray,html[data-bg=makkah] .panel,html[data-bg=nature] .clock,html[data-bg=nature] .pray,html[data-bg=nature] .panel{background:rgba(4,14,18,.55);border-color:rgba(255,255,255,.14)}
-html[data-bg=fire] .pill,html[data-bg=makkah] .pill,html[data-bg=nature] .pill{background:rgba(4,14,18,.6)}
-html[data-bg=nature] .hi,html[data-bg=nature] .foot{text-shadow:0 1px 6px rgba(0,0,0,.6)}
-.bgo{display:flex;flex-wrap:wrap;padding:24px max(4vw,16px)}
-.bgo button{width:calc(25% - 16px);margin:8px;border-radius:20px;border:2px solid var(--line);background:var(--card);padding:0 0 14px;cursor:pointer;overflow:hidden;font-size:18px;font-weight:600}
-.bgo button.on{border-color:var(--mint)}
-.bgo button:focus{outline:4px solid var(--mint)}
-.bgo i{display:block;height:120px;margin-bottom:12px}
-.bgo .b0 i{background:radial-gradient(120% 90% at 85% 0%,#0f3a3a 0%,#06191b 55%)}
-.bgo .b1 i{background:linear-gradient(0deg,#ffd166 0%,#ff7b00 25%,#b3260a 50%,#1a0603 85%)}
-.bgo .b2 i{background:linear-gradient(0deg,#e8e6e0 0%,#c7cad2 30%,#14254a 55%,#050b1f 100%)}
-.bgo .b3 i{background:linear-gradient(0deg,#3b7f49 0%,#7cc47f 30%,#bfe3f5 60%,#5aa9e6 100%)}
-@media(max-width:700px){.bgo button{width:calc(50% - 16px)}}
+html.hasbg body{background:#000}
+html.hasbg .clock,html.hasbg .pray,html.hasbg .panel{background:rgba(4,14,18,.5);border-color:rgba(255,255,255,.16)}
+html.hasbg .pill{background:rgba(4,14,18,.55)}
+html.hasbg .hi,html.hasbg .foot{text-shadow:0 1px 6px rgba(0,0,0,.7)}
+html.ambient .wrap,html.ambient .trend,html.ambient #topen{display:none!important}
+html.ambient #bgm::after{background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0) 35%)}
+#amb{position:fixed;right:4vw;bottom:5vh;z-index:2;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.7);text-align:right}
+#amb b{display:block;font-size:clamp(56px,8vw,110px);font-weight:600;line-height:1;direction:ltr}
+#amb span{display:block;font-size:clamp(18px,2vw,26px);margin-top:8px}
+#amb small{display:block;font-size:13px;opacity:.6;margin-top:10px}
+.gal{display:flex;flex-wrap:wrap;align-items:flex-start;padding:8px max(4vw,16px) 20px}
+.gal .ph{display:block;position:relative;padding-bottom:56.25%}
+#amb i{font-style:normal;font-size:.32em;margin-left:10px;opacity:.85}
+.gal button{position:relative;width:calc(20% - 12px);margin:6px;padding:0;border-radius:16px;overflow:hidden;border:3px solid transparent;background:#111;cursor:pointer}
+.gal button.on{border-color:var(--mint)}
+.gal button:focus{outline:4px solid var(--mint);outline-offset:1px}
+.gal img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.gal em{position:absolute;bottom:6px;left:6px;font-style:normal;font-size:12px;background:rgba(0,0,0,.6);border-radius:6px;padding:1px 8px}
+.gal .none{display:flex;align-items:center;justify-content:center;font-size:16px;background:radial-gradient(120% 90% at 85% 0%,#0f3a3a 0%,#06191b 55%)}
+.galbar{display:flex;flex-wrap:wrap;align-items:center;padding:16px max(4vw,16px) 0}
+.galbar>*{margin:4px}
+.galbar .go{margin-left:auto}
+.cred{padding:16px max(4vw,16px);font-size:14px;color:var(--mute);line-height:1.8}
+.cred b{color:var(--ink);font-weight:500}
+@media(max-width:700px){.gal button{width:calc(50% - 12px)}}
 .sts{display:flex;flex-wrap:wrap;justify-content:center;max-width:900px}
 .sts button{margin:5px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 18px;min-height:44px;cursor:pointer;font-size:16px}
 .sts button.on{background:var(--mint);color:#06191b;border-color:var(--mint)}
@@ -670,7 +685,7 @@ const saveS=()=>{try{localStorage.setItem("sets",JSON.stringify(S))}catch(e){}};
 const shown={};let toastT;
 function toast(h){const t=$("toast");t.innerHTML=h;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),15000)}
 function checkAdhan(t,nowH,key){if(!S.adhan)return;[0,2,3,4,5].forEach(i=>{const k=key+i;if(nowH>=t[i]&&nowH<t[i]+2/60&&!shown[k]){shown[k]=1;showAdhan(NAMES[i],t[i])}if(S.pre&&nowH>=t[i]-10/60&&nowH<t[i]-9/60&&!shown[k+"p"]){shown[k+"p"]=1;toast(`🕌 باقي 10 دقائق على أذان <b>${NAMES[i]}</b>`)}})}
-function setsView(){const r=(id,t,d,dis)=>`<label class="sw" for="s_${id}"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" id="s_${id}" data-s="${id}" ${S[id]?"checked":""} ${dis?"disabled":""}></label>`;return `<div class="sets">${r("adhan","وضع الأذان","بطاقة على الشاشة إذا دخل وقت الصلاة")}${r("pre","تنبيه قبل الأذان","تنبيه صغير قبل الأذان بعشر دقائق",!S.adhan)}${r("weather","الطقس","حالة الجو جنب الساعة")}<label class="sw"><span><b>صوت الأذان</b><small>قريبًا في التحديث القادم</small></span><input type="checkbox" disabled></label><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px"><button class="go" type="button" id="tryA">جرّب بطاقة الأذان</button><button class="pill" type="button" id="tryP">جرّب تنبيه قبل الأذان</button></div><div class="about"><b>ZON TV</b><p>الإصدار ${esc(VERSION)} · تطوير <a class="xh" href="https://x.com/uec_0" data-ext="1"><span class="xb">X</span>@uec_0</a></p><p>جميع القنوات والشعارات والتطبيقات ملك لأصحابها، والبث من مصادرها الرسمية.</p><p class="num" style="direction:ltr;text-align:right;font-size:12px;opacity:.7">${esc((N&&N.webInfo?N.webInfo():navigator.userAgent).replace(/.*(Android [\d.]+).*?(Chrome\/[\d]+).*/,"$1 · $2"))}</p></div></div>`}
+function setsView(){const r=(id,t,d,dis)=>`<label class="sw" for="s_${id}"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" id="s_${id}" data-s="${id}" ${S[id]?"checked":""} ${dis?"disabled":""}></label>`;return `<div class="sets">${r("adhan","وضع الأذان","بطاقة على الشاشة إذا دخل وقت الصلاة")}${r("pre","تنبيه قبل الأذان","تنبيه صغير قبل الأذان بعشر دقائق",!S.adhan)}${r("weather","الطقس","حالة الجو جنب الساعة")}<label class="sw"><span><b>صوت الأذان</b><small>قريبًا في التحديث القادم</small></span><input type="checkbox" disabled></label><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px"><button class="go" type="button" id="tryA">جرّب بطاقة الأذان</button><button class="pill" type="button" id="tryP">جرّب تنبيه قبل الأذان</button></div><div class="about"><b>ZON TV</b><p>الإصدار ${esc(VERSION)} · تطوير <a class="xh" href="https://x.com/uec_0" data-ext="1"><span class="xb">X</span>@uec_0</a></p><p>جميع القنوات والشعارات والتطبيقات ملك لأصحابها، والبث من مصادرها الرسمية. <button type="button" class="pill" id="credGo" style="min-height:32px;padding:2px 12px;font-size:13px">مصادر الخلفيات</button></p><p class="num" style="direction:ltr;text-align:right;font-size:12px;opacity:.7">${esc((N&&N.webInfo?N.webInfo():navigator.userAgent).replace(/.*(Android [\d.]+).*?(Chrome\/[\d]+).*/,"$1 · $2"))}</p></div></div>`}
 let rOn=false,rTimer=0,rEnd=0,rSt=0;
 const rUrl=()=>{const st=CFG.radio.stations||[];return st[rSt]?st[rSt].u:CFG.radio.url};
 const canRadio=()=>!!(N&&N.playAudio&&CFG.radio&&CFG.radio.url);
@@ -680,17 +695,35 @@ function radio(on){rOn=on;if(on){N.playAudio(rUrl());rEnd=rTimer?Date.now()+rTim
 setInterval(()=>{if(rEnd&&Date.now()>=rEnd){rTimer=0;radio(false)}},5000);
 
 let ovKind="",ovFrom=null;
-const OVT={bgs:"الخلفيات",matches:"المباريات",channels:"القنوات",settings:"الإعدادات",radio:"إذاعة القرآن"};
-function openOv(k){if(!ovKind)ovFrom=document.activeElement;ovKind=k;$("ovTitle").textContent=OVT[k]||"البث المباشر";$("ovBody").innerHTML=k==="bgs"?bgView():k==="matches"?matchesView():k==="channels"?chView():k==="settings"?setsView():k==="radio"?radioView():liveView(k);$("ov").classList.add("show");window.__zonBgPaused=true;document.body.style.overflow="hidden";const f=$("ovBody").querySelector("a,button,input:not([disabled])");(f||$("ovBack")).focus()}
-function bgView(){const cur=document.documentElement.getAttribute("data-bg")||"none";return `<div class="bgo">${[["none","b0","الافتراضية"],["fire","b1","شبّة نار"],["makkah","b2","مكة المكرمة"],["nature","b3","طبيعة وزهور"]].map(x=>`<button type="button" data-bgm="${x[0]}" class="${x[1]} ${cur===x[0]?"on":""}"><i></i>${x[2]}</button>`).join("")}</div><p class="note">الخلفية تتحرك خلف الشاشة الرئيسية. على الأجهزة البطيئة اختر الافتراضية.</p>`}
-function setBg(m){if(window.zonBackground)window.zonBackground(m);else document.documentElement.setAttribute("data-bg",m);try{localStorage.setItem("bg",m)}catch(e){}}
-function closeOv(){$("ov").classList.remove("show");window.__zonBgPaused=false;document.body.style.overflow="";ovKind="";if(ovFrom&&ovFrom.focus)ovFrom.focus()}
+const OVT={cred:"مصادر الخلفيات",bgs:"الخلفيات",matches:"المباريات",channels:"القنوات",settings:"الإعدادات",radio:"إذاعة القرآن"};
+function openOv(k){if(!ovKind)ovFrom=document.activeElement;ovKind=k;$("ovTitle").textContent=OVT[k]||"البث المباشر";$("ovBody").innerHTML=k==="cred"?credView():k==="bgs"?bgView():k==="matches"?matchesView():k==="channels"?chView():k==="settings"?setsView():k==="radio"?radioView():liveView(k);$("ov").classList.add("show");pauseBg(true);document.body.style.overflow="hidden";const f=$("ovBody").querySelector("a,button,input:not([disabled])");(f||$("ovBack")).focus()}
+const MEDIA="https://zonuec.github.io/zon-tv/media/";
+let MEDIAS=[],bgCat="all",bgCur="none";
+const CATS=[["all","الكل"],["makkah","مكة المكرمة"],["madinah","المدينة المنورة"],["fire","شبّة نار"],["nature","طبيعة"],["saudi","السعودية"]];
+async function loadMedia(){const d=await getJSON(MEDIA+"manifest.json?t="+Math.floor(nowMs()/3600000));if(Array.isArray(d)){MEDIAS=d;if(bgCur!=="none")applyBg(bgCur,true);if(ovKind==="bgs")$("ovBody").innerHTML=bgView()}}
+function bgView(){const list=MEDIAS.filter(m=>bgCat==="all"||m.cat===bgCat);return `<div class="galbar">${CATS.map(c=>`<button type="button" class="pill ${bgCat===c[0]?"on":""}" data-bgcat="${c[0]}" style="${bgCat===c[0]?"border-color:var(--mint);color:var(--mint)":""}">${c[1]}</button>`).join("")}<button type="button" class="go" id="ambGo">🖥 عرض الخلفية فقط</button></div>
+<div class="gal"><button type="button" data-bgm="none" class="none ${bgCur==="none"?"on":""}"><span class="ph"><span style="position:absolute;top:42%;left:0;right:0">الافتراضية</span></span></button>${list.map(m=>`<button type="button" data-bgm="${esc(m.id)}" class="${bgCur===m.id?"on":""}"><span class="ph"><img loading="lazy" alt="" src="${MEDIA+esc(m.thumb)}">${m.kind==="video"?"<em>▶ فيديو</em>":""}</span></button>`).join("")}</div>
+${MEDIAS.length?"":`<p class="note">جاري تحميل الخلفيات…</p>`}`}
+function applyBg(id,quiet){bgCur=id;const box=$("bgm"),m=MEDIAS.find(x=>x.id===id);document.documentElement.classList.toggle("hasbg",!!m);if(!m){box.innerHTML="";return}
+ box.innerHTML=m.kind==="video"?`<video autoplay muted loop playsinline preload="auto" poster="${MEDIA+esc(m.thumb)}" src="${MEDIA+esc(m.file)}"></video>`:`<img alt="" src="${MEDIA+esc(m.file)}">`;
+ const v=box.querySelector("video");if(v){v.muted=true;const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}}
+function setBg(id){applyBg(id);try{localStorage.setItem("bgm",id)}catch(e){}}
+function pauseBg(p){const v=$("bgm").querySelector("video");if(!v)return;if(p)v.pause();else{const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}}
+window.ambient=on=>ambient(on);
+function ambient(on){document.documentElement.classList.toggle("ambient",on);$("amb").hidden=!on;if(on){updAmb();}}
+function updAmb(){if($("amb").hidden)return;$("ambT").innerHTML=$("time").innerHTML.replace(/<b>:<\/b>/,":");$("ambP").textContent=`${$("nextName").textContent} ${$("nextAt").textContent} · بعد ${$("left").textContent}`}
+setInterval(updAmb,1000);
+function credView(){return `<div class="cred">${MEDIAS.map(m=>`<div><b>${esc(m.title)}</b> · ${esc(m.author||"غير معروف")} · ${esc(m.license)} · Wikimedia Commons</div>`).join("")}</div>`}
+function closeOv(){$("ov").classList.remove("show");pauseBg(false);document.body.style.overflow="";ovKind="";if(ovFrom&&ovFrom.focus)ovFrom.focus()}
 $("ovBack").addEventListener("click",closeOv);
 $("set").addEventListener("click",()=>openOv("settings"));
 $("bgs").addEventListener("click",()=>openOv("bgs"));
 $("ovBody").addEventListener("change",e=>{const i=e.target.closest("[data-s]");if(!i)return;S[i.dataset.s]=i.checked;saveS();renderWx();$("ovBody").innerHTML=setsView();const n=$("s_"+i.dataset.s);if(n)n.focus()});
 $("ovBody").addEventListener("click",e=>{const t=e.target;
  const bgb=t.closest("[data-bgm]");if(bgb){setBg(bgb.dataset.bgm);closeOv();return}
+ const bc=t.closest("[data-bgcat]");if(bc){bgCat=bc.dataset.bgcat;$("ovBody").innerHTML=bgView();const b=$("ovBody").querySelector(`[data-bgcat="${bgCat}"]`);if(b)b.focus();return}
+ if(t.closest("#ambGo")){closeOv();ambient(true);return}
+ if(t.closest("#credGo")){openOv("cred");return}
  if(t.closest("#tryA")){closeOv();showAdhan("العصر",15);return}
  if(t.closest("#tryP")){toast(`🕌 باقي 10 دقائق على أذان <b>العصر</b>`);return}
  if(t.closest("#goLive")){play(CFG.live[t.closest("#goLive").dataset.live]);return}
@@ -716,9 +749,9 @@ function move(dir){const sc=scope(),all=[...sc.querySelectorAll(FOC)].filter(el=
   const ok=dir==="ArrowLeft"?o.right<=r.left+4:dir==="ArrowRight"?o.left>=r.right-4:dir==="ArrowUp"?o.bottom<=r.top+4:o.top>=r.bottom-4;if(!ok)return;
   const main=dir==="ArrowLeft"||dir==="ArrowRight"?Math.abs(dx):Math.abs(dy),side=dir==="ArrowLeft"||dir==="ArrowRight"?Math.abs(dy):Math.abs(dx);const d=main+side*2.5;if(d<bd){bd=d;best=el}});
  if(best){best.focus();best.scrollIntoView({block:"nearest",inline:"nearest"})}}
-document.addEventListener("keydown",e=>{if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)){const a=document.activeElement;if(a&&a.tagName==="SELECT"&&(e.key==="ArrowUp"||e.key==="ArrowDown"))return;e.preventDefault();move(e.key);return}
+document.addEventListener("keydown",e=>{if(document.documentElement.classList.contains("ambient")){e.preventDefault();ambient(false);const f=document.querySelector(".app");if(f)f.focus();return}if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)){const a=document.activeElement;if(a&&a.tagName==="SELECT"&&(e.key==="ArrowUp"||e.key==="ArrowDown"))return;e.preventDefault();move(e.key);return}
  if(e.key==="Escape"||e.key==="GoBack"||e.key==="BrowserBack"){if(window.zonBack()==="1")e.preventDefault()}});
-window.zonBack=()=>{if($("adhan").classList.contains("show")){$("adhan").classList.remove("show");return "1"}if(!$("trend").classList.contains("hide")){trendOpen(false);return "1"}if(ovKind){closeOv();return "1"}return "0"};
+window.zonBack=()=>{if(document.documentElement.classList.contains("ambient")){ambient(false);return "1"}if($("adhan").classList.contains("show")){$("adhan").classList.remove("show");return "1"}if(!$("trend").classList.contains("hide")){trendOpen(false);return "1"}if(ovKind){closeOv();return "1"}return "0"};
 
 if(N)$("fs").hidden=true;
 $("fs").addEventListener("click",()=>{try{const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();r&&r.catch&&r.catch(()=>{})}catch(e){}});
@@ -731,7 +764,8 @@ syncTime();setInterval(syncTime,3600000);
 function fit(){const r=document.documentElement,on=innerWidth/innerHeight>=1.45&&innerWidth>=880,w=document.querySelector(".wrap");r.classList.toggle("tv",on);if(on){const sc=Math.min(innerWidth/1280,innerHeight/720);w.style.transform=`translate(${((innerWidth-1280*sc)/2).toFixed(1)}px,${((innerHeight-720*sc)/2).toFixed(1)}px) scale(${sc.toFixed(4)})`}else w.style.transform="";if(MATCHES)renderMatches()}
 addEventListener("resize",fit);fit();
 tick();setInterval(tick,1000);
-window.addEventListener("load",()=>{let b="none";try{b=localStorage.getItem("bg")||"none"}catch(e){}if(window.zonBackground)window.zonBackground(b)});
+try{bgCur=localStorage.getItem("bgm")||"none"}catch(e){}
+loadMedia();
 onCity();loadTrends();loadLiveIds();setInterval(loadLiveIds,600000);
 setInterval(loadMatches,120000);setInterval(loadWx,1800000);setInterval(loadTrends,1800000);
 setTimeout(()=>{const f=document.querySelector(".app");if(f)f.focus({preventScroll:true})},300);
