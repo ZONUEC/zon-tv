@@ -19,6 +19,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.Settings;
 import android.util.Base64;
 import android.view.KeyEvent;
 import android.view.View;
@@ -387,6 +388,48 @@ public class MainActivity extends Activity {
                 } catch (Exception e) {
                     stopPlayer();
                 }
+            });
+        }
+
+        @JavascriptInterface
+        public void playYouTube(String json) {
+            ui.post(() -> {
+                try {
+                    JSONObject o = new JSONObject(json);
+                    Intent i = new Intent(MainActivity.this, PlayerActivity.class);
+                    i.putExtra("id", o.optString("id"));
+                    i.putExtra("h", o.optString("h"));
+                    i.putExtra("q", o.optString("q"));
+                    startActivity(i);
+                } catch (Exception ignored) { }
+            });
+        }
+
+        @JavascriptInterface
+        public void netTime(String id) {
+            new Thread(() -> {
+                long t = 0;
+                for (String u : new String[]{"http://www.google.com/generate_204", "http://connectivitycheck.gstatic.com/generate_204", "http://www.msftconnecttest.com/connecttest.txt"}) {
+                    try {
+                        HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();
+                        c.setConnectTimeout(6000);
+                        c.setReadTimeout(6000);
+                        c.setUseCaches(false);
+                        c.connect();
+                        t = c.getDate();
+                        c.disconnect();
+                        if (t > 0) break;
+                    } catch (Exception ignored) { }
+                }
+                final String js = "window.zonCb&&window.zonCb(" + JSONObject.quote(id) + "," + (t > 0 ? JSONObject.quote(String.valueOf(t)) : "null") + ")";
+                ui.post(() -> web.evaluateJavascript(js, null));
+            }).start();
+        }
+
+        @JavascriptInterface
+        public void openDateSettings() {
+            ui.post(() -> {
+                if (!start(new Intent(Settings.ACTION_DATE_SETTINGS))) start(new Intent(Settings.ACTION_SETTINGS));
             });
         }
 

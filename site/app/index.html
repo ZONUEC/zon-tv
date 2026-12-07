@@ -120,6 +120,41 @@ button,select{font:inherit;color:inherit}
 .empty{color:var(--mute);margin:8px 0}
 .mgrid.one{grid-template-columns:minmax(0,1fr)}
 [hidden]{display:none!important}
+.clk{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:#2a1a08;border:1px solid var(--gold);color:#ffe7b8;border-radius:20px;padding:14px 20px;font-size:17px;max-width:94vw}
+html.tv,html.tv body{height:100%;overflow:hidden}
+html.tv body{background:radial-gradient(120% 90% at 85% 0%,#0f3a3a 0%,var(--bg) 55%),var(--bg)}
+html.tv .wrap{position:absolute;top:0;left:0;width:1280px;height:720px;max-width:none;margin:0;padding:20px 30px 10px;gap:12px;grid-template-rows:auto 220px auto 130px auto;transform-origin:0 0}
+html.tv .hi{font-size:22px}html.tv .hi small{font-size:14px}
+html.tv .pill{min-height:38px;padding:6px 14px;font-size:14px}
+html.tv .hero{height:220px}
+html.tv .clock{padding:16px 28px;border-radius:22px}
+html.tv .time{font-size:112px}
+html.tv .dates{margin-top:6px;font-size:16px}
+html.tv .wx{margin-top:10px;padding-top:10px;font-size:15px;gap:6px 14px}html.tv .wx b{font-size:24px}html.tv .wx svg{width:30px;height:30px}html.tv .wx .rain{font-size:13px;padding:2px 10px}
+html.tv .pray{padding:16px 22px;gap:10px;border-radius:22px}
+html.tv .ring{width:92px}html.tv .next{gap:16px}html.tv .next h2{font-size:34px}html.tv .next p{font-size:15px}
+html.tv .row{padding-top:10px}html.tv .row div{padding:4px 2px}html.tv .row small{font-size:13px}html.tv .row b{font-size:18px}
+html.tv .shelf h3{display:none}
+html.tv .apps{gap:12px}
+html.tv .app{aspect-ratio:auto;height:84px;padding:10px 14px;border-radius:18px;flex-direction:row-reverse;align-items:center;justify-content:space-between}
+html.tv .app svg{width:40px}html.tv .app svg.emb{width:52px;margin:0}html.tv .app b{font-size:17px}
+html.tv .app .live,html.tv .app .inst{top:auto;bottom:8px;left:12px;font-size:12px}
+html.tv .app img.ico{width:48px}
+html.tv .lower{height:130px;gap:12px}
+html.tv .panel{padding:12px 18px;border-radius:20px;overflow:hidden}
+html.tv .panel h3{font-size:17px;margin:0 0 4px}
+html.tv .match{padding:4px 0;gap:10px}html.tv .tm{font-size:15px}html.tv .badge{width:26px;height:26px;font-size:12px}html.tv .sc b{font-size:18px}html.tv .sc small{font-size:12px}
+html.tv .th8{display:none}
+html.tv .zikr{font-size:17px;line-height:1.6;min-height:0;max-height:3.3em;overflow:hidden}html.tv .zikr small{margin-top:2px;font-size:12px}html.tv .dots{margin-top:4px}
+html.tv .foot{padding:0;font-size:12px}
+html.tv .trend{bottom:16px;left:16px}
+html.native *{transition-duration:.08s!important}
+html.native .trend,html.native .adhan{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.native .trend{background:#0c2829}html.native .adhan{background:rgba(3,14,15,.94)}
+html.native .app::after{display:none}
+html.native .app:focus-visible,html.native .app:hover,html.native .chx:focus-visible{transform:none;box-shadow:0 0 0 4px var(--mint)}
+html.native .time b,html.native .live::before{animation:none}
+html.native .acard,html.native .dl{box-shadow:none}
 </style>
 <section class="shelf">
   <h3>تطبيقاتك</h3>
@@ -281,14 +316,84 @@ button,select{font:inherit;color:inherit}
 <script>
 {
 const $=id=>document.getElementById(id);
+let TOFF=0;const nowMs=()=>Date.now()+TOFF;
 const CITIES=[
- ["الرياض",24.7136,46.6753,3,"uq"],["مكة المكرمة",21.4225,39.8262,3,"uq"],["المدينة المنورة",24.4672,39.6111,3,"uq"],["جدة",21.5433,39.1728,3,"uq"],["الدمام",26.4207,50.0888,3,"uq"],["بريدة",26.3592,43.9818,3,"uq"],["أبها",18.2164,42.5053,3,"uq"],["تبوك",28.3838,36.5550,3,"uq"],["حائل",27.5114,41.7208,3,"uq"],["جازان",16.8892,42.5511,3,"uq"],
- ["الكويت",29.3759,47.9774,3,"gulf"],["الدوحة",25.2854,51.5310,3,"gulf"],["المنامة",26.2285,50.5860,3,"gulf"],["دبي",25.2048,55.2708,4,"gulf"],["أبوظبي",24.4539,54.3773,4,"gulf"],["مسقط",23.5880,58.3829,4,"gulf"],["عمّان",31.9454,35.9284,3,"mwl"],["القاهرة",30.0444,31.2357,2,"eg"]
+ ["الرياض",24.7136,46.6753,3,"uq","sa"],
+ ["مكة المكرمة",21.4225,39.8262,3,"uq","sa"],
+ ["المدينة المنورة",24.4672,39.6111,3,"uq","sa"],
+ ["جدة",21.5433,39.1728,3,"uq","sa"],
+ ["الدمام",26.4207,50.0888,3,"uq","sa"],
+ ["الخبر",26.2172,50.1971,3,"uq","sa"],
+ ["الظهران",26.2361,50.0393,3,"uq","sa"],
+ ["الأحساء",25.3833,49.5866,3,"uq","sa"],
+ ["القطيف",26.5196,50.0115,3,"uq","sa"],
+ ["الجبيل",27.0174,49.6225,3,"uq","sa"],
+ ["بقيق",25.934,49.6688,3,"uq","sa"],
+ ["رأس تنورة",26.6436,50.1597,3,"uq","sa"],
+ ["الخفجي",28.4391,48.4913,3,"uq","sa"],
+ ["النعيرية",27.4694,48.4881,3,"uq","sa"],
+ ["حفر الباطن",28.4328,45.9708,3,"uq","sa"],
+ ["الطائف",21.2703,40.4158,3,"uq","sa"],
+ ["ينبع",24.0895,38.0618,3,"uq","sa"],
+ ["العلا",26.6085,37.9232,3,"uq","sa"],
+ ["رابغ",22.7986,39.0349,3,"uq","sa"],
+ ["القنفذة",19.1264,41.0789,3,"uq","sa"],
+ ["الليث",20.15,40.2667,3,"uq","sa"],
+ ["بريدة",26.3592,43.9818,3,"uq","sa"],
+ ["عنيزة",26.084,43.993,3,"uq","sa"],
+ ["الرس",25.8694,43.4973,3,"uq","sa"],
+ ["البكيرية",26.1393,43.6588,3,"uq","sa"],
+ ["المذنب",25.8601,44.2223,3,"uq","sa"],
+ ["حائل",27.5114,41.7208,3,"uq","sa"],
+ ["تبوك",28.3838,36.555,3,"uq","sa"],
+ ["تيماء",27.6293,38.5443,3,"uq","sa"],
+ ["أملج",25.0213,37.2685,3,"uq","sa"],
+ ["ضباء",27.3513,35.6901,3,"uq","sa"],
+ ["الوجه",26.2455,36.4525,3,"uq","sa"],
+ ["نيوم",28.0,35.2,3,"uq","sa"],
+ ["أبها",18.2164,42.5053,3,"uq","sa"],
+ ["خميس مشيط",18.3,42.7333,3,"uq","sa"],
+ ["بيشة",20.0005,42.6052,3,"uq","sa"],
+ ["محايل عسير",18.5466,42.048,3,"uq","sa"],
+ ["النماص",19.1203,42.1269,3,"uq","sa"],
+ ["الباحة",20.0129,41.4677,3,"uq","sa"],
+ ["جازان",16.8892,42.5511,3,"uq","sa"],
+ ["صبيا",17.1495,42.6254,3,"uq","sa"],
+ ["نجران",17.4917,44.1322,3,"uq","sa"],
+ ["شرورة",17.4845,47.1166,3,"uq","sa"],
+ ["عرعر",30.9753,41.0381,3,"uq","sa"],
+ ["رفحاء",29.6264,43.4946,3,"uq","sa"],
+ ["طريف",31.6725,38.6637,3,"uq","sa"],
+ ["سكاكا",29.9697,40.2064,3,"uq","sa"],
+ ["دومة الجندل",29.8115,39.8669,3,"uq","sa"],
+ ["القريات",31.3317,37.3428,3,"uq","sa"],
+ ["الخرج",24.1556,47.3346,3,"uq","sa"],
+ ["المجمعة",25.9039,45.3456,3,"uq","sa"],
+ ["الزلفي",26.2994,44.8154,3,"uq","sa"],
+ ["شقراء",25.2483,45.2522,3,"uq","sa"],
+ ["الدوادمي",24.5077,44.3924,3,"uq","sa"],
+ ["عفيف",23.9065,42.9172,3,"uq","sa"],
+ ["القويعية",24.0737,45.2806,3,"uq","sa"],
+ ["الدرعية",24.734,46.575,3,"uq","sa"],
+ ["المزاحمية",24.472,46.262,3,"uq","sa"],
+ ["الأفلاج",22.2891,46.7266,3,"uq","sa"],
+ ["وادي الدواسر",20.4645,44.78,3,"uq","sa"],
+ ["السليل",20.4607,45.5772,3,"uq","sa"],
+ ["حوطة بني تميم",23.5224,46.8338,3,"uq","sa"],
+ ["الكويت",29.3759,47.9774,3,"gulf","gulf"],
+ ["الدوحة",25.2854,51.531,3,"gulf","gulf"],
+ ["المنامة",26.2285,50.586,3,"gulf","gulf"],
+ ["دبي",25.2048,55.2708,4,"gulf","gulf"],
+ ["أبوظبي",24.4539,54.3773,4,"gulf","gulf"],
+ ["الشارقة",25.3463,55.4209,4,"gulf","gulf"],
+ ["مسقط",23.588,58.3829,4,"gulf","gulf"],
+ ["عمّان",31.9454,35.9284,3,"mwl","oth"],
+ ["القاهرة",30.0444,31.2357,2,"eg","oth"]
 ];
 const NAMES=["الفجر","الشروق","الظهر","العصر","المغرب","العشاء"];
-let city=0;try{const s=localStorage.getItem("city");if(s!==null&&CITIES[+s])city=+s}catch(e){}
-$("city").innerHTML=CITIES.map((c,i)=>`<option value="${i}"${i===city?" selected":""}>${c[0]}</option>`).join("");
-$("city").addEventListener("change",e=>{city=+e.target.value;try{localStorage.setItem("city",city)}catch(_){}tick();onCity()});
+let city=0;try{const s=localStorage.getItem("cityName");const i=CITIES.findIndex(c=>c[0]===s);if(i>=0)city=i}catch(e){}
+$("city").innerHTML=[["sa","مدن المملكة"],["gulf","دول الخليج"],["oth","دول أخرى"]].map(([g,l])=>`<optgroup label="${l}">${CITIES.map((c,i)=>c[5]===g?`<option value="${i}"${i===city?" selected":""}>${c[0]}</option>`:"").join("")}</optgroup>`).join("");
+$("city").addEventListener("change",e=>{city=+e.target.value;try{localStorage.setItem("cityName",CITIES[city][0])}catch(_){}tick();onCity()});
 
 const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI,fix=(a,b)=>((a%b)+b)%b;
 function sun(jd){const D=jd-2451545,g=rad(fix(357.529+.98560028*D,360)),q=fix(280.459+.98564736*D,360),L=rad(fix(q+1.915*Math.sin(g)+.02*Math.sin(2*g),360)),e=rad(23.439-.00000036*D);const RA=fix(deg(Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)))/15,24);return{dec:Math.asin(Math.sin(e)*Math.sin(L)),eqt:q/15-RA}}
@@ -322,7 +427,7 @@ function ramadanText(y,m,d){
 }
 let lastDay="",ram="";
 function tick(){
- const c=CITIES[city],now=new Date();
+ const c=CITIES[city],now=new Date(nowMs());
  let tz=c[3];let L=new Date(+now+tz*36e5);
  tz=tzOf(c,L.getUTCFullYear(),L.getUTCMonth()+1,L.getUTCDate());L=new Date(+now+tz*36e5);
  const y=L.getUTCFullYear(),m=L.getUTCMonth()+1,d=L.getUTCDate(),hr=L.getUTCHours(),mi=L.getUTCMinutes(),se=L.getUTCSeconds();
@@ -401,21 +506,21 @@ const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 function openLink(url){if(N&&N.openUrl)N.openUrl(url);else window.open(url,"_blank","noopener")}
 const q=s=>"https://www.youtube.com/results?search_query="+encodeURIComponent(s);
 function ytSearch(s){if(N&&N.ytSearch)N.ytSearch(s);else openLink(q(s))}
-function play(src){if(!src)return;if(src.url)openLink(src.url);else ytSearch(src.q)}
+function play(src){if(!src)return;if(N&&N.playYouTube){N.playYouTube(JSON.stringify({id:src.yt||"",h:src.h||"",q:src.q||"",t:src.n||""}));return}if(src.yt)openLink("https://www.youtube.com/channel/"+src.yt+"/live");else if(src.h)openLink("https://www.youtube.com/@"+src.h+"/live");else if(src.url)openLink(src.url);else ytSearch(src.q)}
 if(N)document.documentElement.classList.add("native");
 
 /* ---------- config (remote, editable without app update) ---------- */
 const CONFIG_URL="https://zonuec.github.io/zon-tv/app/config.json";
 let CFG={
- live:{makkah:{q:"قناة القرآن الكريم السعودية بث مباشر الحرم المكي"},madinah:{q:"قناة السنة النبوية بث مباشر المسجد النبوي"}},
+ live:{makkah:{yt:"UCos52azQNBgW63_9uDJoPDA",n:"الحرم المكي",q:"قناة القرآن الكريم السعودية بث مباشر"},madinah:{yt:"UCROKYPep-UuODNwyipe6JMw",n:"الحرم النبوي",q:"قناة السنة النبوية بث مباشر"}},
  radio:{url:"",q:"إذاعة القرآن الكريم من الرياض بث مباشر"},
  channels:[
   {n:"الإخبارية",c:"أخبار",col:"#123f4a",logo:"mic",q:"قناة الإخبارية السعودية بث مباشر"},
-  {n:"السعودية الأولى",c:"القناة العامة",col:"#14382c",logo:"palm",q:"القناة السعودية الأولى بث مباشر"},
-  {n:"القرآن الكريم",c:"بث الحرم المكي",col:"#2a2418",logo:"kaaba",q:"قناة القرآن الكريم السعودية بث مباشر"},
-  {n:"السنة النبوية",c:"بث الحرم النبوي",col:"#103325",logo:"dome",q:"قناة السنة النبوية بث مباشر"},
-  {n:"العربية",c:"أخبار",col:"#3a1c22",logo:"tower",q:"قناة العربية بث مباشر"},
-  {n:"SBC",c:"منوعات",col:"#1c2c45",logo:"screen",q:"قناة SBC بث مباشر"},
+  {n:"السعودية الأولى",c:"القناة العامة",col:"#14382c",logo:"palm",h:"saudichannelone",q:"القناة السعودية الأولى بث مباشر"},
+  {n:"القرآن الكريم",c:"بث الحرم المكي",col:"#2a2418",logo:"kaaba",yt:"UCos52azQNBgW63_9uDJoPDA",q:"قناة القرآن الكريم السعودية بث مباشر"},
+  {n:"السنة النبوية",c:"بث الحرم النبوي",col:"#103325",logo:"dome",yt:"UCROKYPep-UuODNwyipe6JMw",q:"قناة السنة النبوية بث مباشر"},
+  {n:"العربية",c:"أخبار",col:"#3a1c22",logo:"tower",yt:"UCahpxixMCwoANAftn6IxkTg",q:"قناة العربية بث مباشر"},
+  {n:"SBC",c:"منوعات",col:"#1c2c45",logo:"screen",yt:"UCfG0mfIwxrZn1MjsA994oAg",q:"قناة SBC بث مباشر"},
   {n:"روتانا دراما",c:"مسلسلات",col:"#3a1f24",logo:"clap",q:"روتانا دراما بث مباشر"},
   {n:"MBC1",c:"مسلسلات وبرامج",col:"#262a36",logo:"reel",q:"MBC1 بث مباشر"}
  ]
@@ -429,7 +534,7 @@ const APPS=[
  {n:"القنوات",i:"antenna",t:"#123f4a",open:"channels"},
  {n:"المباريات",i:"ball",t:"#14283f",open:"matches"},
  {n:"إذاعة القرآن",i:"radio",t:"#2a2418",open:"radio"},
- {n:"يوتيوب",i:"play",t:"#5a1e22",web:"https://www.youtube.com",pk:["com.google.android.youtube.tv","com.google.android.youtube.googletv","com.google.android.youtube"],nm:["YouTube","يوتيوب"]},
+ {n:"يوتيوب",i:"play",t:"#5a1e22",web:"https://www.youtube.com",pk:["com.google.android.youtube.tv","com.google.android.youtube.googletv","com.google.android.youtube","com.teamsmart.videomanager.tv","com.liskovsoft.smarttubetv.beta","com.liskovsoft.smarttubetv"],nm:["YouTube","يوتيوب","SmartTube"]},
  {n:"شاهد",i:"screen",t:"#14483f",web:"https://shahid.mbc.net",pk:[],nm:["Shahid","شاهد"]},
  {n:"نتفليكس",i:"film",t:"#2a1416",web:"https://www.netflix.com",pk:["com.netflix.ninja","com.netflix.mediaclient"],nm:["Netflix","نتفليكس"]},
  {n:"ثمانية",i:"screen",t:"#1f3a2a",web:"https://thmanyah.com",pk:[],nm:["Thmanyah","ثمانية"]},
@@ -454,28 +559,29 @@ function chView(){return `<div class="chg">${(CFG.channels||[]).map((c,i)=>`<a c
 /* ---------- matches (TheSportsDB free API) ---------- */
 const LG={"Saudi Pro League":"دوري روشن","Saudi-Arabian Pro League":"دوري روشن","English Premier League":"الدوري الإنجليزي","Spanish La Liga":"الدوري الإسباني","UEFA Champions League":"دوري أبطال أوروبا","AFC Champions League Elite":"أبطال آسيا للنخبة","AFC Champions League":"أبطال آسيا","Italian Serie A":"الدوري الإيطالي","German Bundesliga":"الدوري الألماني","French Ligue 1":"الدوري الفرنسي","Saudi King Cup":"كأس الملك"};
 const LGO=["دوري روشن","كأس الملك","أبطال آسيا للنخبة","أبطال آسيا","دوري أبطال أوروبا","الدوري الإنجليزي","الدوري الإسباني","الدوري الإيطالي","الدوري الألماني","الدوري الفرنسي"];
-const TEAM={"Al-Hilal":"الهلال","Al Hilal":"الهلال","Al-Nassr":"النصر","Al Nassr":"النصر","Al-Ittihad":"الاتحاد","Al Ittihad":"الاتحاد","Al-Ahli":"الأهلي","Al Ahli":"الأهلي","Al-Ahli Saudi":"الأهلي","Al-Shabab":"الشباب","Al Shabab":"الشباب","Al-Ettifaq":"الاتفاق","Al Ettifaq":"الاتفاق","Al-Qadsiah":"القادسية","Al Qadsiah":"القادسية","Al-Taawoun":"التعاون","Al Taawoun":"التعاون","Al-Fateh":"الفتح","Al Fateh":"الفتح","Al-Fayha":"الفيحاء","Al Fayha":"الفيحاء","Al-Khaleej":"الخليج","Al Khaleej":"الخليج","Al-Riyadh":"الرياض","Al Riyadh":"الرياض","Al-Okhdood":"الأخدود","Al Okhdood":"الأخدود","Al-Kholood":"الخلود","Al Kholood":"الخلود","Al-Hazem":"الحزم","Al Hazem":"الحزم","Al-Najma":"النجمة","Al Najma":"النجمة","NEOM":"نيوم","Neom":"نيوم","Damac":"ضمك","Al-Wehda":"الوحدة","Al Wehda":"الوحدة","Al-Raed":"الرائد","Al Raed":"الرائد","Real Madrid":"ريال مدريد","Barcelona":"برشلونة","Atletico Madrid":"أتلتيكو مدريد","Liverpool":"ليفربول","Arsenal":"أرسنال","Manchester City":"مانشستر سيتي","Manchester United":"مانشستر يونايتد","Chelsea":"تشيلسي","Tottenham Hotspur":"توتنهام","Bayern Munich":"بايرن ميونخ","Paris SG":"باريس سان جيرمان","Paris Saint-Germain":"باريس سان جيرمان","Juventus":"يوفنتوس","Inter Milan":"إنتر ميلان","AC Milan":"ميلان"};
+const TEAM={"Al Hilal SFC":"الهلال","Al Nassr FC":"النصر","Al Ittihad FC":"الاتحاد","Al Ahli SFC":"الأهلي","Al Fateh SC":"الفتح","Al Diriyah":"الدرعية","Al Faisaly":"الفيصلي","Abha":"أبها","Al Ula":"العلا","Al-Hilal":"الهلال","Al Hilal":"الهلال","Al-Nassr":"النصر","Al Nassr":"النصر","Al-Ittihad":"الاتحاد","Al Ittihad":"الاتحاد","Al-Ahli":"الأهلي","Al Ahli":"الأهلي","Al-Ahli Saudi":"الأهلي","Al-Shabab":"الشباب","Al Shabab":"الشباب","Al-Ettifaq":"الاتفاق","Al Ettifaq":"الاتفاق","Al-Qadsiah":"القادسية","Al Qadsiah":"القادسية","Al-Taawoun":"التعاون","Al Taawoun":"التعاون","Al-Fateh":"الفتح","Al Fateh":"الفتح","Al-Fayha":"الفيحاء","Al Fayha":"الفيحاء","Al-Khaleej":"الخليج","Al Khaleej":"الخليج","Al-Riyadh":"الرياض","Al Riyadh":"الرياض","Al-Okhdood":"الأخدود","Al Okhdood":"الأخدود","Al-Kholood":"الخلود","Al Kholood":"الخلود","Al-Hazem":"الحزم","Al Hazem":"الحزم","Al-Najma":"النجمة","Al Najma":"النجمة","NEOM":"نيوم","Neom":"نيوم","Damac":"ضمك","Al-Wehda":"الوحدة","Al Wehda":"الوحدة","Al-Raed":"الرائد","Al Raed":"الرائد","Real Madrid":"ريال مدريد","Barcelona":"برشلونة","Atletico Madrid":"أتلتيكو مدريد","Liverpool":"ليفربول","Arsenal":"أرسنال","Manchester City":"مانشستر سيتي","Manchester United":"مانشستر يونايتد","Chelsea":"تشيلسي","Tottenham Hotspur":"توتنهام","Bayern Munich":"بايرن ميونخ","Paris SG":"باريس سان جيرمان","Paris Saint-Germain":"باريس سان جيرمان","Juventus":"يوفنتوس","Inter Milan":"إنتر ميلان","AC Milan":"ميلان"};
 const COLS=["#2b6cff","#ffd23f","#2fbf71","#ff8a3d","#5fe3c0","#d7263d","#7cc6fe","#c2185b","#e8e8e8","#b48cff"];
 const tn=s=>TEAM[s]||s||"";
 const tcol=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))|0;return COLS[Math.abs(h)%COLS.length]};
 let MATCHES=null,mErr=false,lg="";
-function cityNow(){const c=CITIES[city];let L=new Date(Date.now()+c[3]*36e5);const tz=tzOf(c,L.getUTCFullYear(),L.getUTCMonth()+1,L.getUTCDate());return {tz,L:new Date(Date.now()+tz*36e5)}}
-async function loadMatches(){const {tz,L}=cityNow();const ds=[0,-1].map(o=>{const x=new Date(+L+o*864e5);return x.getUTCFullYear()+"-"+String(x.getUTCMonth()+1).padStart(2,"0")+"-"+String(x.getUTCDate()).padStart(2,"0")});
- const res=await Promise.all(ds.map(d=>getJSON(`https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d=${d}&s=Soccer`)));
+function cityNow(){const c=CITIES[city];let L=new Date(nowMs()+c[3]*36e5);const tz=tzOf(c,L.getUTCFullYear(),L.getUTCMonth()+1,L.getUTCDate());return {tz,L:new Date(nowMs()+tz*36e5)}}
+const ESPN=[["ksa.1","دوري روشن",1],["ksa.kings.cup","كأس الملك",1],["afc.champions","أبطال آسيا للنخبة",0],["uefa.champions","دوري أبطال أوروبا",0],["eng.1","الدوري الإنجليزي",0],["esp.1","الدوري الإسباني",0],["ita.1","الدوري الإيطالي",0],["ger.1","الدوري الألماني",0],["fra.1","الدوري الفرنسي",0]];
+async function loadMatches(){const {tz,L}=cityNow();const ymd=x=>x.getUTCFullYear()+String(x.getUTCMonth()+1).padStart(2,"0")+String(x.getUTCDate()).padStart(2,"0");
+ const today=ymd(L),days=[ymd(new Date(+L-864e5)),today,ymd(new Date(+L+864e5))].join("-");
+ const res=await Promise.all(ESPN.map(([k])=>getJSON(`https://site.api.espn.com/apis/site/v2/sports/soccer/${k}/scoreboard?dates=${days.split("-")[0]}-${days.split("-")[2]}`)));
  if(res.every(r=>!r)){mErr=true;MATCHES=MATCHES||[];renderMatches();return}
- mErr=false;const today=ds[0],seen={},out=[];
- res.forEach(r=>((r&&r.events)||[]).forEach(e=>{const lgn=LG[e.strLeague];if(!lgn||seen[e.idEvent])return;seen[e.idEvent]=1;
-  const ts=e.strTimestamp?Date.parse(e.strTimestamp.endsWith("Z")||/[+-]\d\d:?\d\d$/.test(e.strTimestamp)?e.strTimestamp:e.strTimestamp+"Z"):NaN;
-  if(isNaN(ts))return;const loc=new Date(ts+tz*36e5);const ld=loc.getUTCFullYear()+"-"+String(loc.getUTCMonth()+1).padStart(2,"0")+"-"+String(loc.getUTCDate()).padStart(2,"0");if(ld!==today)return;
-  const st=String(e.strStatus||"");const hs=e.intHomeScore,as=e.intAwayScore;const hasScore=hs!==null&&hs!==""&&as!==null&&as!=="";
-  const fin=/FT|AET|PEN|Match Finished/i.test(st);const live=!fin&&hasScore&&!/NS|Not Started|Postponed|Cancel/i.test(st);
-  const H=loc.getUTCHours(),M=loc.getUTCMinutes();const time=`${H%12||12}:${String(M).padStart(2,"0")} ${H<12?"ص":"م"}`;
-  out.push({lg:lgn,h:tn(e.strHomeTeam),a:tn(e.strAwayTeam),hc:tcol(e.strHomeTeam),ac:tcol(e.strAwayTeam),mid:hasScore&&(live||fin)?`${hs} - ${as}`:time,sub:live?"مباشر"+(e.strProgress?" · "+e.strProgress+"'":""):fin?"انتهت":lgn,live,saudi:lgn==="دوري روشن"||lgn==="كأس الملك",ts})}));
+ mErr=false;const out=[];
+ res.forEach((r,li)=>{if(!r||!r.events)return;const [,lgn,sa]=ESPN[li];r.events.forEach(e=>{const ts=Date.parse(e.date);if(isNaN(ts))return;const loc=new Date(ts+tz*36e5);if(ymd(loc)!==today)return;
+  const comp=(e.competitions||[])[0]||{};const cs=comp.competitors||[];const H=cs.find(c=>c.homeAway==="home")||cs[0]||{},A=cs.find(c=>c.homeAway==="away")||cs[1]||{};
+  const st=(e.status&&e.status.type)||{};const state=st.state||"pre";const live=state==="in",fin=state==="post";
+  const hh=loc.getUTCHours(),mm=loc.getUTCMinutes();const time=`${hh%12||12}:${String(mm).padStart(2,"0")} ${hh<12?"ص":"م"}`;
+  const hn=(H.team&&H.team.displayName)||"",an=(A.team&&A.team.displayName)||"";
+  out.push({lg:lgn,h:tn(hn),a:tn(an),hc:tcol(hn),ac:tcol(an),mid:live||fin?`${H.score||0} - ${A.score||0}`:time,sub:live?"مباشر · "+(e.status.displayClock||""):fin?"انتهت":lgn,live,saudi:!!sa,ts})})});
  out.sort((x,y)=>LGO.indexOf(x.lg)-LGO.indexOf(y.lg)||x.ts-y.ts);MATCHES=out;renderMatches()}
 const badge=(n,c)=>`<span class="badge" style="background:${c}">${esc(String(n).replace(/^ال/,"").charAt(0))}</span>`;
 function mRow(m){return `<div class="match"><div class="tm l">${esc(m.h)}${badge(m.h,m.hc)}</div><div class="sc ${m.live?"lv":""}"><b class="num">${esc(m.mid)}</b><small>${esc(m.sub)}</small></div><div class="tm">${badge(m.a,m.ac)}${esc(m.a)}</div>${m.saudi?`<a class="th8" href="#" data-th8="1">▶ ${m.live?"شاهد الآن":"شاهد"} على ثمانية</a>`:""}</div>`}
 function emptyM(){return `<p class="empty">${mErr?"تعذّر تحديث المباريات، تأكد من الاتصال بالإنترنت.":MATCHES?"ما فيه مباريات اليوم في الدوريات المختارة.":"جاري تحميل المباريات…"}</p>`}
-function renderMatches(){const list=MATCHES||[];$("matches").innerHTML=list.length?list.slice(0,4).map(mRow).join(""):emptyM();if(ovKind==="matches")$("ovBody").innerHTML=matchesView()}
+function renderMatches(){const list=MATCHES||[];$("matches").innerHTML=list.length?list.slice(0,document.documentElement.classList.contains("tv")?2:4).map(mRow).join(""):emptyM();if(ovKind==="matches")$("ovBody").innerHTML=matchesView()}
 function matchesView(){const list=MATCHES||[];const lgs=LGO.filter(l=>list.some(m=>m.lg===l));if(!lgs.includes(lg))lg=lgs[0]||"";return `${lgs.length?`<div class="tabs">${lgs.map(k=>`<button type="button" data-lg="${k}" class="${k===lg?"on":""}">${k}</button>`).join("")}</div>`:""}<div class="mgrid one"><div class="panel"><h3>مباريات اليوم <small>بتوقيت ${CITIES[city][0]}</small></h3>${lgs.length?list.filter(m=>m.lg===lg).map(mRow).join(""):emptyM()}</div></div><p class="note">النتائج تتحدث تلقائيًا كل دقيقتين.</p>`}
 function openTh(){if(thIdx>=0)launchApp(APPS[thIdx],thIdx)}
 
@@ -548,7 +654,13 @@ window.zonBack=()=>{if($("adhan").classList.contains("show")){$("adhan").classLi
 if(N)$("fs").hidden=true;
 $("fs").addEventListener("click",()=>{try{const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();r&&r.catch&&r.catch(()=>{})}catch(e){}});
 function onCity(){loadWx();loadMatches()}
+function setOffset(ms){if(!ms||isNaN(ms))return;TOFF=ms-Date.now();if(Math.abs(TOFF)<60000)TOFF=0;tick();
+ if(Math.abs(ms-Date.now())>6e5&&N&&N.openDateSettings&&!$("clk")){document.body.insertAdjacentHTML("beforeend",'<div class="clk" id="clk">⏰ ساعة التلفزيون غير مضبوطة، وهذا يوقف المباريات والطقس. <button type="button" class="go" id="clkFix">اضبط الوقت تلقائيًا</button><button type="button" class="pill" id="clkX">لاحقًا</button></div>');$("clkFix").addEventListener("click",()=>N.openDateSettings());$("clkX").addEventListener("click",()=>$("clk").remove());$("clkFix").focus()}}
+function syncTime(){if(N&&N.netTime){const id=String(++cbn);cbs[id]=t=>setOffset(+t);N.netTime(id)}else{fetch(location.href,{method:"HEAD",cache:"no-store"}).then(r=>{const d=r.headers.get("date");if(d)setOffset(Date.parse(d))}).catch(()=>{})}}
+syncTime();setInterval(syncTime,3600000);
 
+function fit(){const r=document.documentElement,on=innerWidth/innerHeight>=1.45&&innerWidth>=880,w=document.querySelector(".wrap");r.classList.toggle("tv",on);if(on){const sc=Math.min(innerWidth/1280,innerHeight/720);w.style.transform=`translate(${((innerWidth-1280*sc)/2).toFixed(1)}px,${((innerHeight-720*sc)/2).toFixed(1)}px) scale(${sc.toFixed(4)})`}else w.style.transform="";if(MATCHES)renderMatches()}
+addEventListener("resize",fit);fit();
 tick();setInterval(tick,1000);
 onCity();loadTrends();
 setInterval(loadMatches,120000);setInterval(loadWx,1800000);setInterval(loadTrends,1800000);
