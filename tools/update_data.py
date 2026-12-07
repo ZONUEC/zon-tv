@@ -33,36 +33,38 @@ def get(url):
 
 def matches():
     now = datetime.now(timezone.utc)
-    start = (now - timedelta(days=1)).strftime("%Y%m%d")
-    end = (now + timedelta(days=2)).strftime("%Y%m%d")
-    out, ok = [], 0
+    days = [(now + timedelta(days=d)).strftime("%Y%m%d") for d in (-1, 0, 1)]
+    out, ok, seen = [], 0, set()
     for slug, name, saudi in LEAGUES:
-        url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={start}-{end}"
-        try:
-            data = json.loads(get(url))
-            ok += 1
-        except Exception as e:  # one league failing must not drop the rest
-            print("league failed", slug, e)
-            continue
-        for e in data.get("events", []):
-            comp = (e.get("competitions") or [{}])[0]
-            cs = comp.get("competitors") or []
-            home = next((c for c in cs if c.get("homeAway") == "home"), cs[0] if cs else {})
-            away = next((c for c in cs if c.get("homeAway") == "away"), cs[1] if len(cs) > 1 else {})
-            st = (e.get("status") or {}).get("type") or {}
-            out.append({
-                "lg": name,
-                "saudi": saudi,
-                "ts": e.get("date"),
-                "state": st.get("state", "pre"),
-                "clock": (e.get("status") or {}).get("displayClock", ""),
-                "h": (home.get("team") or {}).get("displayName", ""),
-                "a": (away.get("team") or {}).get("displayName", ""),
-                "hl": (home.get("team") or {}).get("logo", ""),
-                "al": (away.get("team") or {}).get("logo", ""),
-                "hs": home.get("score", ""),
-                "as": away.get("score", ""),
-            })
+        base = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard"
+        got = False
+        for q in [f"?dates={d}" for d in days] + [""]:
+            try:
+                data = json.loads(get(base + q))
+            except Exception as e:
+                print("fetch failed", slug, q, e)
+                continue
+            got = True
+            for e in data.get("events", []):
+                if e.get("id") in seen:
+                    continue
+                seen.add(e.get("id"))
+                comp = (e.get("competitions") or [{}])[0]
+                cs = comp.get("competitors") or []
+                home = next((c for c in cs if c.get("homeAway") == "home"), cs[0] if cs else {})
+                away = next((c for c in cs if c.get("homeAway") == "away"), cs[1] if len(cs) > 1 else {})
+                st = (e.get("status") or {}).get("type") or {}
+                out.append({
+                    "lg": name, "saudi": saudi, "ts": e.get("date"),
+                    "state": st.get("state", "pre"),
+                    "clock": (e.get("status") or {}).get("displayClock", ""),
+                    "h": (home.get("team") or {}).get("displayName", ""),
+                    "a": (away.get("team") or {}).get("displayName", ""),
+                    "hs": home.get("score", ""), "as": away.get("score", ""),
+                })
+            if q == "" and got:
+                break
+        ok += 1 if got else 0
     print("leagues ok:", ok, "events:", len(out))
     if ok == 0:
         raise SystemExit("no league could be fetched")
