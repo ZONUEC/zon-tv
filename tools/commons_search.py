@@ -7,7 +7,7 @@ def api(params):
     return json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30).read())
 for q in sys.argv[1].split("|"):
     kind, query = q.split(":", 1)
-    d = api({"action": "query", "generator": "search", "gsrsearch": query + (" filetype:video" if kind == "v" else " filetype:bitmap"),
+    d = api({"action": "query", "generator": "search", "gsrsearch": query + (" filetype:video" if kind == "v" else " filetype:audio" if kind == "a" else " filetype:bitmap"),
              "gsrnamespace": 6, "gsrlimit": 40, "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1920})
     print("=====", kind, query)
     for p in (d.get("query") or {}).get("pages", []):
