@@ -1,0 +1,13 @@
+name: Media search
+on:
+  workflow_dispatch:
+    inputs:
+      q:
+        description: "kind:query|kind:query (kind i=image v=video)"
+        required: true
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/commons_search.py "${{ github.event.inputs.q }}"
