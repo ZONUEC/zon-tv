@@ -3,45 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZON TV · حمّل التطبيق</title>
+<title>ZON TV · شاشة لبيتك</title>
 <link rel="icon" href="icon.png">
-<meta property="og:image" content="https://zonuec.github.io/zon-tv/icon.png">
-<meta name="description" content="ZON TV: شاشة رئيسية لتلفزيونك فيها الساعة ومواقيت الصلاة وبث الحرمين والقنوات السعودية والمباريات. مجاني وبدون إعلانات.">
+<meta property="og:title" content="ZON TV · تلفزيونك صار شاشة للبيت">
+<meta property="og:description" content="مواقيت الصلاة والأذان، بث الحرمين والقنوات السعودية، خلفيات حقيقية متحركة، ومباريات اليوم. مجاني وبدون إعلانات.">
+<meta property="og:image" content="https://zonuec.github.io/zon-tv/shots/home.jpg">
+<meta name="description" content="ZON TV: شاشة رئيسية لتلفزيونك فيها مواقيت الصلاة والأذان، بث الحرمين والقنوات السعودية، خلفيات حقيقية متحركة ومباريات اليوم. مجاني وبدون إعلانات.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#06191b;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.1);--ink:#f2f7f6;--mute:#93aeab;--mint:#5fe3c0;--gold:#e8c37a}
+/* VOICE everyday product page for Saudi families, warm and confident
+   IDEA the TV in your majlis: the product shown on a real-looking screen
+   PICTURE large TV frame with the real app screenshot, phone with the promo video
+   COLOUR night navy ground, white ink, mint accent (the app's own), gold details
+   TYPE Readex Pro throughout
+   LAYOUT hero: words + download + code beside the TV; then features with screenshots, install steps, footer */
+:root{--bg:#060d1c;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.1);--ink:#f2f7f6;--mute:#9fb3bf;--mint:#5fe3c0;--gold:#e8c37a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(110% 70% at 80% 0%,#0f3a3a 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:17px/1.6 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:radial-gradient(70% 50% at 85% 0%,#163f55 0%,rgba(6,13,28,0) 60%),radial-gradient(60% 40% at 0% 100%,#18306e 0%,rgba(6,13,28,0) 60%),var(--bg);color:var(--ink);font:17px/1.6 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+img{max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
 header.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
-.brand{font-weight:700;font-size:24px;letter-spacing:.03em;display:flex;align-items:center;gap:10px}
-.brand img{width:40px;height:40px;border-radius:11px}
+.brand{font-weight:700;font-size:24px;letter-spacing:.03em;display:flex;align-items:center;gap:12px}
+.brand img{width:44px;height:44px;border-radius:12px}
 .x{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--mute);direction:ltr;font-size:15px}
 .x span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:700;font-size:12px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(20px,4vw,48px) 0 clamp(36px,5vw,64px)}
-h1{margin:0;font-size:clamp(38px,5vw,62px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
-.lead{color:var(--mute);font-size:clamp(17px,1.5vw,20px);margin:16px 0 26px;max-width:34em}
-.dl{display:inline-flex;align-items:center;gap:14px;background:var(--mint);color:#06191b;text-decoration:none;font-weight:700;font-size:clamp(20px,2vw,24px);padding:18px 34px;border-radius:999px;box-shadow:0 14px 40px rgba(95,227,192,.28);transition:transform .2s}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(16px,3vw,40px) 0 clamp(40px,5vw,72px)}
+h1{margin:0;font-size:clamp(40px,5.2vw,66px);line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--mint)}
+.lead{color:var(--mute);font-size:clamp(17px,1.5vw,20px);margin:16px 0 24px;max-width:32em}
+.dl{display:inline-flex;align-items:center;gap:12px;background:var(--mint);color:#06191b;text-decoration:none;font-weight:700;font-size:clamp(19px,1.9vw,22px);padding:16px 30px;border-radius:999px;box-shadow:0 14px 40px rgba(95,227,192,.28);transition:transform .2s}
 .dl:hover,.dl:focus-visible{transform:translateY(-2px);outline:3px solid #fff;outline-offset:3px}
-.dl svg{width:28px;height:28px}
-.code{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;background:var(--card);border:1px solid rgba(95,227,192,.35);border-radius:20px;padding:14px 22px;width:fit-content;max-width:100%}
+.dl svg{width:26px;height:26px}
+.code{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;background:var(--card);border:1px solid rgba(95,227,192,.35);border-radius:20px;padding:14px 22px;width:fit-content;max-width:100%}
 .code span{color:var(--mute);font-size:16px}
 .code b{color:var(--ink)}
 .code strong{direction:ltr;font-size:clamp(34px,4vw,46px);font-weight:700;letter-spacing:.08em;color:var(--mint);line-height:1.1}
 .sub{margin-top:14px;color:var(--mute);font-size:15px}
 .sub a{color:var(--gold)}
 .tv{position:relative}
-.screen{aspect-ratio:16/9;border-radius:18px;border:10px solid #0b0f10;background:#000;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);position:relative}
-.screen iframe{position:absolute;top:0;right:0;width:1280px;height:720px;border:0;transform-origin:top right;pointer-events:none}
-.stand{width:28%;height:12px;margin:0 auto;border-radius:0 0 10px 10px;background:#0b0f10}
-.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-bottom:clamp(36px,5vw,64px)}
-.f{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
-.f b{display:block;font-size:19px;margin-bottom:4px}
-.f span{color:var(--mute);font-size:15px}
-h2{font-size:clamp(28px,3vw,40px);margin:0 0 8px;letter-spacing:-.01em}
+.screen{border-radius:18px;border:12px solid #0b0d10;background:#000;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+.screen img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.stand{width:26%;height:14px;margin:0 auto;border-radius:0 0 12px 12px;background:#0b0d10}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.tv{order:-1}}
+</style>
+<header class="top">
+  <div class="brand"><img src="icon.png" alt="" width="44" height="44">ZON TV</div>
+  <a class="x" href="https://x.com/uec_0" target="_blank" rel="noopener"><span>X</span>@uec_0</a>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>تلفزيونك صار <em>شاشة لبيتك</em></h1>
+    <p class="lead">مواقيت الصلاة والأذان، بث الحرمين والقنوات السعودية، خلفيات حقيقية متحركة، ومباريات اليوم. مجاني وبدون إعلانات.</p>
+    <a class="dl" id="dl" href="https://github.com/ZONUEC/zon-tv/releases/latest/download/ZON-TV.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+      <span id="dlt">حمّل التطبيق</span>
+    </a>
+    <div class="code" id="code"><span>على التلفزيون؟ افتح <b>Downloader</b> واكتب الكود</span><strong>3206962</strong></div>
+    <div class="sub" id="sub">لتلفزيونات أندرويد وجوجل TV والبوكسات · سامسونج وإل جي؟ <a href="app/">افتح نسخة المتصفح</a></div>
+  </div>
+  <div class="tv">
+    <div class="screen"><img src="shots/home.jpg" alt="الشاشة الرئيسية في ZON TV: الساعة ومواقيت الصلاة والطقس والتطبيقات والمباريات" width="1280" height="720"></div>
+    <div class="stand"></div>
+  </div>
+</section>
+
+<style>
+.feats{display:grid;gap:clamp(36px,5vw,72px);padding-bottom:clamp(40px,6vw,80px)}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
+.feat:nth-child(even) .shot,.feat:nth-child(even) .duo{order:-1}
+.feat h2{margin:0 0 10px;font-size:clamp(28px,3vw,40px);line-height:1.15;letter-spacing:-.01em}
+.feat h2 em{font-style:normal;color:var(--mint)}
+.feat p{margin:0;color:var(--mute);font-size:18px;max-width:30em}
+.feat ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.feat li{padding-right:26px;position:relative}
+.feat li::before{content:"";position:absolute;right:0;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--mint)}
+.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.shot img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:800px){.feat{grid-template-columns:minmax(0,1fr)}.feat:nth-child(even) .shot,.feat:nth-child(even) .duo{order:0}}
+</style>
+<section class="feats" aria-label="المميزات">
+  <div class="feat">
+    <div>
+      <h2>الصلاة <em>والأذان</em></h2>
+      <p>مواقيت دقيقة لأكثر من 60 مدينة ومحافظة في المملكة، ومعها الخليج.</p>
+      <ul><li>عدّاد للصلاة الجاية</li><li>تنبيه قبل الأذان بعشر دقايق</li><li>الأذان بالصوت، وتختار المؤذن</li><li>أذكار الصباح والمساء</li></ul>
+    </div>
+    <div class="shot"><img src="shots/adhan.jpg" alt="بطاقة حان الآن وقت أذان المغرب" loading="lazy" width="1280" height="720"></div>
+  </div>
+  <div class="feat">
+    <div>
+      <h2>بث <em>الحرمين</em> والقنوات</h2>
+      <p>الحرم المكي والقنوات السعودية مباشر بضغطة، داخل التطبيق.</p>
+      <ul><li>القرآن الكريم، والسنة النبوية، والإخبارية، والعربية، والسعودية</li><li>إذاعة القرآن الكريم وإذاعات القرّاء</li><li>القرآن الكريم للقراءة</li></ul>
+    </div>
+    <div class="shot"><img src="shots/channels.jpg" alt="شاشة القنوات" loading="lazy" width="1280" height="720"></div>
+  </div>
+  <div class="feat">
+    <div>
+      <h2>خلفيات <em>حقيقية</em> متحركة</h2>
+      <p>مكة المكرمة، والمدينة المنورة، وشبّة نار، والعلا، والطبيعة. صور وفيديوهات حقيقية.</p>
+      <ul><li>وضع "الشاشة الهادية": الخلفية والساعة فقط</li><li>8 ألوان للتطبيق على ذوقك</li></ul>
+    </div>
+    <div class="shot"><img src="shots/gallery.jpg" alt="معرض الخلفيات" loading="lazy" width="1280" height="720"></div>
+  </div>
+  <div class="feat">
+    <div>
+      <h2>مباريات <em>اليوم</em></h2>
+      <p>دوري روشن وكأس الملك وأبطال آسيا والدوريات الأوروبية، والنتائج تتحدث تلقائيًا.</p>
+      <ul><li>بتوقيت مدينتك</li><li>زر "شاهد على ثمانية" لمباريات الدوري السعودي</li></ul>
+    </div>
+    <div class="duo"><div class="shot"><img src="shots/matches.jpg" alt="شاشة المباريات" loading="lazy" width="1280" height="720"></div><div class="shot"><img src="shots/theme_purple.jpg" alt="التطبيق باللون البنفسجي" loading="lazy" width="1280" height="720"></div></div>
+  </div>
+</section>
+
+<style>
+.watch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.6fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(28px,4vw,48px);border-radius:28px;background:var(--card);border:1px solid var(--line);margin-bottom:clamp(40px,6vw,80px)}
+.watch h2{margin:0 0 10px;font-size:clamp(28px,3vw,40px)}
+.watch p{color:var(--mute);margin:0}
+.phone{justify-self:center;width:min(300px,100%);border-radius:36px;border:10px solid #0b0d10;overflow:hidden;background:#000;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.phone video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
+@media(max-width:800px){.watch{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="watch">
+  <div>
+    <h2>شوفه في 30 ثانية</h2>
+    <p>كل اللي يسويه ZON TV في فيديو قصير. شغّله بالصوت.</p>
+  </div>
+  <div class="phone"><video src="shots/promo.mp4" poster="shots/promo_poster.jpg" controls playsinline preload="none"></video></div>
+</section>
+
+<style>
 .steps{padding-bottom:clamp(40px,5vw,72px)}
+.steps h2{font-size:clamp(28px,3vw,40px);margin:0 0 8px}
 .tabs{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
 .tabs button{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 20px;min-height:46px;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--gold);color:#1a1408;border-color:var(--gold)}
@@ -54,56 +158,20 @@ ol span{color:var(--mute)}
 code{direction:ltr;unicode-bidi:isolate;background:rgba(232,195,122,.14);color:var(--gold);padding:2px 10px;border-radius:8px;font-family:inherit;font-weight:600;overflow-wrap:anywhere}
 .pane[hidden]{display:none}
 .notice{margin-top:14px;color:var(--mute);font-size:15px}
-footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--mute);font-size:14px}
-@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.feat{grid-template-columns:minmax(0,1fr)}.dl{width:100%;justify-content:center}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
-</head>
-<body>
-<div class="wrap">
-<header class="top">
-  <div class="brand"><img src="icon.png" alt="" width="40" height="40">ZON TV</div>
-  <a class="x" href="https://x.com/uec_0" target="_blank" rel="noopener"><span>X</span>@uec_0</a>
-</header>
-
-<section class="hero">
-  <div>
-    <h1>تلفزيونك صار شاشة للبيت</h1>
-    <p class="lead">الساعة ومواقيت الصلاة وبث الحرمين والقنوات السعودية ومباريات اليوم، في شاشة وحدة. مجاني وبدون إعلانات.</p>
-    <a class="dl" id="dl" href="https://github.com/ZONUEC/zon-tv/releases/latest/download/ZON-TV.apk">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-      <span id="dlt">حمّل التطبيق</span>
-    </a>
-    <div class="code" id="code"><span>على التلفزيون؟ افتح <b>Downloader</b> واكتب الكود</span><strong class="num">3206962</strong></div>
-    <div class="sub" id="sub">لتلفزيونات أندرويد وجوجل TV · عندك سامسونج أو إل جي؟ <a href="app/">افتح نسخة الويب</a></div>
-  </div>
-  <div class="tv">
-    <div class="screen" id="screen"><iframe src="app/" title="معاينة ZON TV" tabindex="-1" loading="lazy"></iframe></div>
-    <div class="stand"></div>
-  </div>
-</section>
-
-<section class="feat">
-  <div class="f"><b>🕌 مواقيت الصلاة</b><span>لكل مدينة، مع تنبيه قبل الأذان</span></div>
-  <div class="f"><b>🕋 بث الحرمين</b><span>مكة والمدينة مباشر بضغطة</span></div>
-  <div class="f"><b>📺 قنوات سعودية</b><span>الإخبارية والسعودية والقرآن وغيرها</span></div>
-  <div class="f"><b>⚽ مباريات اليوم</b><span>النتائج تتحدث تلقائيًا</span></div>
-</section>
-
 <section class="steps" id="how">
   <h2>كيف أثبّته على تلفزيوني؟</h2>
   <div class="tabs" role="tablist">
-    <button role="tab" aria-selected="true" data-p="p1">تطبيق Downloader</button>
+    <button role="tab" aria-selected="true" data-p="p1">بالكود (الأسهل)</button>
     <button role="tab" aria-selected="false" data-p="p2">فلاش USB</button>
     <button role="tab" aria-selected="false" data-p="p3">من الجوال</button>
     <button role="tab" aria-selected="false" data-p="p4">سامسونج وإل جي</button>
   </div>
   <div class="pane" id="p1"><ol>
-    <li><div><b>ثبّت Downloader</b><span>افتح متجر جوجل في التلفزيون، ابحث عن Downloader وثبّته. مجاني.</span></div></li>
-    <li><div><b>اكتب الكود</b><span>افتح Downloader واكتب الكود <code>3206962</code> واضغط Go. التحميل يبدأ على طول.</span></div></li>
-    <li><div><b>وافق على التثبيت</b><span>إذا سألك التلفزيون تسمح بالتثبيت من Downloader، وافق مرة وحدة.</span></div></li>
-    <li><div><b>ثبّت وافتح</b><span>تلقى ZON TV في قائمة تطبيقاتك.</span></div></li>
+    <li><div><b>ثبّت Downloader</b><span>من متجر جوجل في التلفزيون. مجاني.</span></div></li>
+    <li><div><b>اكتب الكود</b><span>افتح Downloader واكتب <code>3206962</code> واضغط Go. التحميل يبدأ على طول.</span></div></li>
+    <li><div><b>وافق على التثبيت</b><span>إذا سألك التلفزيون تسمح بالتثبيت، وافق مرة وحدة. وإذا طلع تحذير Play Protect اختر "التثبيت على أي حال".</span></div></li>
+    <li><div><b>افتح ZON TV واختر مدينتك</b><span>والتحديثات الجاية توصلك من داخل التطبيق بزر "حدّث الآن".</span></div></li>
   </ol></div>
   <div class="pane" id="p2" hidden><ol>
     <li><div><b>حمّل الملف على الكمبيوتر</b><span>من زر التحميل فوق.</span></div></li>
@@ -113,32 +181,34 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;flex-wr
   <div class="pane" id="p3" hidden><ol>
     <li><div><b>ثبّت Send Files to TV</b><span>على جوالك وعلى التلفزيون.</span></div></li>
     <li><div><b>حمّل الملف على جوالك</b><span>من زر التحميل فوق.</span></div></li>
-    <li><div><b>أرسله للتلفزيون</b><span>من التطبيق، وبعدها افتحه في التلفزيون وثبّته.</span></div></li>
+    <li><div><b>أرسله للتلفزيون</b><span>وبعدها افتحه في التلفزيون وثبّته.</span></div></li>
   </ol></div>
   <div class="pane" id="p4" hidden><ol>
-    <li><div><b>افتح متصفح التلفزيون</b><span>تلفزيونات سامسونج وإل جي ما تشغّل ملفات APK، فتستخدم نسخة الويب.</span></div></li>
+    <li><div><b>افتح متصفح التلفزيون</b><span>سامسونج وإل جي ما تشغّل ملفات التطبيقات، فتستخدم نسخة المتصفح.</span></div></li>
     <li><div><b>اكتب الرابط</b><span><code>zonuec.github.io/zon-tv/app</code></span></div></li>
-    <li><div><b>ثبّته في المفضلة</b><span>عشان يفتح معك بضغطة كل مرة.</span></div></li>
+    <li><div><b>احفظه في المفضلة</b><span>عشان يفتح معك بضغطة كل مرة.</span></div></li>
   </ol></div>
-  <p class="notice">التطبيق مجاني ومفتوح المصدر. القنوات والشعارات والتطبيقات ملك لأصحابها، والبث من مصادرها الرسمية.</p>
+  <p class="notice">التطبيق ما يجمع أي بيانات عنك. القنوات والشعارات والتطبيقات ملك لأصحابها، والبث من مصادرها الرسمية. الخلفيات من ويكيميديا كومنز بتراخيص مفتوحة.</p>
 </section>
 
+<style>
+footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--mute);font-size:14px}
+footer nav{display:flex;flex-wrap:wrap;gap:18px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+</style>
 <footer>
   <span>ZON TV · صُنع في السعودية</span>
-  <a class="x" href="https://x.com/uec_0" target="_blank" rel="noopener"><span>X</span>@uec_0</a>
+  <nav><a href="privacy.html">سياسة الخصوصية</a><a href="app/">نسخة المتصفح</a><a class="x" href="https://x.com/uec_0" target="_blank" rel="noopener"><span>X</span>@uec_0</a></nav>
 </footer>
 </div>
 <script>
 {
 const ua=navigator.userAgent;
-const tizen=/Tizen|SMART-TV|SamsungBrowser.*TV/i.test(ua),webos=/Web0S|webOS|NetCast/i.test(ua);
-if(tizen||webos){document.getElementById("code").hidden=true;const d=document.getElementById("dl");d.href="app/";document.getElementById("dlt").textContent="افتح ZON TV";document.getElementById("sub").textContent="تلفزيونك يشغّل نسخة الويب مباشرة.";}
+const tvWeb=/Tizen|SMART-TV|SamsungBrowser.*TV|Web0S|webOS|NetCast/i.test(ua);
 const tabs=[...document.querySelectorAll("[role=tab]")];
 tabs.forEach(b=>b.addEventListener("click",()=>{tabs.forEach(x=>{x.setAttribute("aria-selected",String(x===b));document.getElementById(x.dataset.p).hidden=x!==b})}));
-if(tizen||webos)tabs[3].click();
-const sc=document.getElementById("screen"),fr=sc.querySelector("iframe");
-const fit=()=>{fr.style.transform=`scale(${sc.clientWidth/1280})`};
-const ro=new ResizeObserver(fit);ro.observe(sc);fit();
+if(tvWeb){const d=document.getElementById("dl");d.href="app/";document.getElementById("dlt").textContent="افتح ZON TV";document.getElementById("code").hidden=true;document.getElementById("sub").textContent="تلفزيونك يشغّل نسخة المتصفح مباشرة.";tabs[3].click()}
 }
 </script>
 </body>
