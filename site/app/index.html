@@ -44,7 +44,7 @@ button,select{font:inherit;color:inherit}
 <header class="top">
   <div class="hi"><span id="greet">مساء الخير</span><small id="ramadan">…</small></div>
   <div class="tools">
-    <label class="pill" for="city">📍<select id="city" aria-label="المدينة"></select></label>
+    <button class="pill" id="cityBtn" type="button">📍 <span id="cityName">الرياض</span></button>
     <button class="pill" id="topen" type="button" hidden aria-pressed="false">🔥 وش ترند اليوم؟</button>
     <button class="pill" id="fs" type="button">⛶ ملء الشاشة</button>
     <button class="pill" id="bgs" type="button">🖼 الخلفيات</button>
@@ -152,6 +152,11 @@ html.ambient #bgm::after{background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,
 .galbar{display:flex;flex-wrap:wrap;align-items:center;padding:16px max(4vw,16px) 0}
 .galbar>*{margin:4px}
 .galbar .go{margin-left:auto}
+.cgrid{display:flex;flex-wrap:wrap;padding:8px max(4vw,16px) 24px}
+.cgrid button{width:calc(20% - 12px);margin:6px;min-height:58px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:18px;font-weight:500;cursor:pointer}
+.cgrid button.on{background:var(--mint);color:#06191b;border-color:var(--mint)}
+.cgrid button:focus{outline:4px solid var(--mint);outline-offset:2px}
+@media(max-width:700px){.cgrid button{width:calc(33.33% - 12px)}}
 .cred{padding:16px max(4vw,16px);font-size:14px;color:var(--mute);line-height:1.8}
 .cred b{color:var(--ink);font-weight:500}
 @media(max-width:700px){.gal button{width:calc(50% - 12px)}}
@@ -455,8 +460,9 @@ const CITIES=[
 ];
 const NAMES=["الفجر","الشروق","الظهر","العصر","المغرب","العشاء"];
 let city=0;try{const s=localStorage.getItem("cityName");const i=CITIES.findIndex(c=>c[0]===s);if(i>=0)city=i}catch(e){}
-$("city").innerHTML=[["sa","مدن المملكة"],["gulf","دول الخليج"],["oth","دول أخرى"]].map(([g,l])=>`<optgroup label="${l}">${CITIES.map((c,i)=>c[5]===g?`<option value="${i}"${i===city?" selected":""}>${c[0]}</option>`:"").join("")}</optgroup>`).join("");
-$("city").addEventListener("change",e=>{city=+e.target.value;try{localStorage.setItem("cityName",CITIES[city][0])}catch(_){}tick();onCity()});
+let firstRun=false;try{firstRun=!localStorage.getItem("cityName")}catch(e){}
+function setCity(i){city=i;try{localStorage.setItem("cityName",CITIES[city][0])}catch(_){}$("cityName").textContent=CITIES[city][0];lastDay="";tick();onCity()}
+setTimeout(()=>{$("cityName").textContent=CITIES[city][0]},0);
 
 const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI,fix=(a,b)=>((a%b)+b)%b;
 function sun(jd){const D=jd-2451545,g=rad(fix(357.529+.98560028*D,360)),q=fix(280.459+.98564736*D,360),L=rad(fix(q+1.915*Math.sin(g)+.02*Math.sin(2*g),360)),e=rad(23.439-.00000036*D);const RA=fix(deg(Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)))/15,24);return{dec:Math.asin(Math.sin(e)*Math.sin(L)),eqt:q/15-RA}}
@@ -695,8 +701,8 @@ function radio(on){rOn=on;if(on){N.playAudio(rUrl());rEnd=rTimer?Date.now()+rTim
 setInterval(()=>{if(rEnd&&Date.now()>=rEnd){rTimer=0;radio(false)}},5000);
 
 let ovKind="",ovFrom=null;
-const OVT={cred:"مصادر الخلفيات",bgs:"الخلفيات",matches:"المباريات",channels:"القنوات",settings:"الإعدادات",radio:"إذاعة القرآن"};
-function openOv(k){if(!ovKind)ovFrom=document.activeElement;ovKind=k;$("ovTitle").textContent=OVT[k]||"البث المباشر";$("ovBody").innerHTML=k==="cred"?credView():k==="bgs"?bgView():k==="matches"?matchesView():k==="channels"?chView():k==="settings"?setsView():k==="radio"?radioView():liveView(k);$("ov").classList.add("show");pauseBg(true);document.body.style.overflow="hidden";const f=$("ovBody").querySelector("a,button,input:not([disabled])");(f||$("ovBack")).focus()}
+const OVT={city:"اختر مدينتك",cred:"مصادر الخلفيات",bgs:"الخلفيات",matches:"المباريات",channels:"القنوات",settings:"الإعدادات",radio:"إذاعة القرآن"};
+function openOv(k){if(!ovKind)ovFrom=document.activeElement;ovKind=k;$("ovTitle").textContent=OVT[k]||"البث المباشر";$("ovBody").innerHTML=k==="city"?cityView():k==="cred"?credView():k==="bgs"?bgView():k==="matches"?matchesView():k==="channels"?chView():k==="settings"?setsView():k==="radio"?radioView():liveView(k);$("ov").classList.add("show");pauseBg(true);document.body.style.overflow="hidden";const f=(k==="city"&&$("ovBody").querySelector("[data-city].on"))||$("ovBody").querySelector("a,button,input:not([disabled])");(f||$("ovBack")).focus()}
 const MEDIA="https://zonuec.github.io/zon-tv/media/";
 let MEDIAS=[],bgCat="all",bgCur="none";
 const CATS=[["all","الكل"],["makkah","مكة المكرمة"],["madinah","المدينة المنورة"],["fire","شبّة نار"],["nature","طبيعة"],["saudi","السعودية"]];
@@ -713,13 +719,18 @@ window.ambient=on=>ambient(on);
 function ambient(on){document.documentElement.classList.toggle("ambient",on);$("amb").hidden=!on;if(on){updAmb();}}
 function updAmb(){if($("amb").hidden)return;$("ambT").innerHTML=$("time").innerHTML.replace(/<b>:<\/b>/,":");$("ambP").textContent=`${$("nextName").textContent} ${$("nextAt").textContent} · بعد ${$("left").textContent}`}
 setInterval(updAmb,1000);
+let cityTab="sa";
+function cityView(){const tabs=[["sa","مدن المملكة"],["gulf","دول الخليج"],["oth","دول أخرى"]];return `${firstRun?`<p class="note" style="padding-top:18px;font-size:18px;color:var(--ink)">أهلًا بك في ZON TV 👋 اختر مدينتك عشان نضبط لك مواقيت الصلاة والطقس. تقدر تغيّرها بعدين من زر 📍 فوق.</p>`:""}<div class="galbar">${tabs.map(t=>`<button type="button" class="pill" data-ctab="${t[0]}" style="${cityTab===t[0]?"border-color:var(--mint);color:var(--mint)":""}">${t[1]}</button>`).join("")}</div><div class="cgrid">${CITIES.map((c,i)=>c[5]===cityTab?`<button type="button" data-city="${i}" class="${i===city?"on":""}">${c[0]}</button>`:"").join("")}</div>`}
 function credView(){return `<div class="cred">${MEDIAS.map(m=>`<div><b>${esc(m.title)}</b> · ${esc(m.author||"غير معروف")} · ${esc(m.license)} · Wikimedia Commons</div>`).join("")}</div>`}
 function closeOv(){$("ov").classList.remove("show");pauseBg(false);document.body.style.overflow="";ovKind="";if(ovFrom&&ovFrom.focus)ovFrom.focus()}
 $("ovBack").addEventListener("click",closeOv);
 $("set").addEventListener("click",()=>openOv("settings"));
 $("bgs").addEventListener("click",()=>openOv("bgs"));
+$("cityBtn").addEventListener("click",()=>{cityTab=CITIES[city][5];openOv("city")});
 $("ovBody").addEventListener("change",e=>{const i=e.target.closest("[data-s]");if(!i)return;S[i.dataset.s]=i.checked;saveS();renderWx();$("ovBody").innerHTML=setsView();const n=$("s_"+i.dataset.s);if(n)n.focus()});
 $("ovBody").addEventListener("click",e=>{const t=e.target;
+ const cb=t.closest("[data-city]");if(cb){setCity(+cb.dataset.city);firstRun=false;closeOv();return}
+ const ct=t.closest("[data-ctab]");if(ct){cityTab=ct.dataset.ctab;$("ovBody").innerHTML=cityView();const b=$("ovBody").querySelector(`[data-ctab="${cityTab}"]`);if(b)b.focus();return}
  const bgb=t.closest("[data-bgm]");if(bgb){setBg(bgb.dataset.bgm);closeOv();return}
  const bc=t.closest("[data-bgcat]");if(bc){bgCat=bc.dataset.bgcat;$("ovBody").innerHTML=bgView();const b=$("ovBody").querySelector(`[data-bgcat="${bgCat}"]`);if(b)b.focus();return}
  if(t.closest("#ambGo")){closeOv();ambient(true);return}
@@ -765,6 +776,7 @@ function fit(){const r=document.documentElement,on=innerWidth/innerHeight>=1.45&
 addEventListener("resize",fit);fit();
 tick();setInterval(tick,1000);
 try{bgCur=localStorage.getItem("bgm")||"none"}catch(e){}
+if(firstRun)setTimeout(()=>{cityTab="sa";openOv("city")},600);
 loadMedia();
 onCity();loadTrends();loadLiveIds();setInterval(loadLiveIds,600000);
 setInterval(loadMatches,120000);setInterval(loadWx,1800000);setInterval(loadTrends,1800000);
