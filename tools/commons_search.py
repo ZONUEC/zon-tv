@@ -7,6 +7,16 @@ def api(params):
     return json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30).read())
 for q in sys.argv[1].split("|"):
     kind, query = q.split(":", 1)
+    if kind == "d":
+        d = api({"action": "query", "titles": "File:" + query, "prop": "imageinfo|categories", "iiprop": "extmetadata", "cllimit": 30})
+        pg = d["query"]["pages"][0]
+        md = ((pg.get("imageinfo") or [{}])[0]).get("extmetadata", {})
+        import re as _r
+        print("=====", query)
+        for k in ("ImageDescription", "Artist", "LicenseShortName", "DateTimeOriginal", "Credit"):
+            print(k, ":", _r.sub("<[^>]+>", "", (md.get(k) or {}).get("value", ""))[:400])
+        print("cats:", [c["title"] for c in pg.get("categories", [])])
+        continue
     d = api({"action": "query", "generator": "search", "gsrsearch": query + (" filetype:video" if kind == "v" else " filetype:audio" if kind == "a" else " filetype:bitmap"),
              "gsrnamespace": 6, "gsrlimit": 40, "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1920})
     print("=====", kind, query)
