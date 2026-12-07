@@ -406,6 +406,55 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void installUpdate(String url) {
+            if (url == null || !url.startsWith("https://github.com/ZONUEC/zon-tv/")) return;
+            new Thread(() -> {
+                try {
+                    if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
+                        updState("permission", 0);
+                        ui.post(() -> start(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))));
+                        return;
+                    }
+                    java.io.File dir = new java.io.File(getCacheDir(), "update");
+                    dir.mkdirs();
+                    java.io.File out = new java.io.File(dir, "ZON-TV.apk");
+                    HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+                    c.setInstanceFollowRedirects(true);
+                    c.setConnectTimeout(15000);
+                    c.setReadTimeout(30000);
+                    int code = c.getResponseCode();
+                    if (code >= 300 && code < 400) {
+                        String loc = c.getHeaderField("Location");
+                        c.disconnect();
+                        c = (HttpURLConnection) new URL(loc).openConnection();
+                    }
+                    long total = c.getContentLength();
+                    try (InputStream in = c.getInputStream(); java.io.FileOutputStream fo = new java.io.FileOutputStream(out)) {
+                        byte[] buf = new byte[16384];
+                        long got = 0; int n, lastPct = -1;
+                        while ((n = in.read(buf)) > 0) {
+                            fo.write(buf, 0, n);
+                            got += n;
+                            int pct = total > 0 ? (int) (got * 100 / total) : 0;
+                            if (pct != lastPct) { lastPct = pct; updState("downloading", pct); }
+                        }
+                    }
+                    c.disconnect();
+                    updState("installing", 100);
+                    ui.post(() -> {
+                        Intent i = new Intent(Intent.ACTION_VIEW);
+                        Uri u = Build.VERSION.SDK_INT >= 24 ? Uri.parse("content://" + ApkProvider.AUTHORITY + "/ZON-TV.apk") : Uri.fromFile(out);
+                        i.setDataAndType(u, "application/vnd.android.package-archive");
+                        i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        if (!start(i)) updState("error", 0);
+                    });
+                } catch (Exception e) {
+                    updState("error", 0);
+                }
+            }).start();
+        }
+
+        @JavascriptInterface
         public String webInfo() {
             return uaInfo;
         }
@@ -442,6 +491,11 @@ public class MainActivity extends Activity {
         public void stopAudio() {
             ui.post(MainActivity.this::stopPlayer);
         }
+    }
+
+    private void updState(String state, int pct) {
+        final String js = "window.zonUpd&&window.zonUpd(" + JSONObject.quote(state) + "," + pct + ")";
+        ui.post(() -> web.evaluateJavascript(js, null));
     }
 
     private static String enc(String s) {
