@@ -9,12 +9,39 @@
   "madinah": {
    "k": "madinah",
    "yt": "UCROKYPep-UuODNwyipe6JMw",
-   "n": "الحرم النبوي"
+   "n": "الحرم النبوي",
+   "alt": 1
   }
  },
  "radio": {
-  "url": "",
-  "q": "إذاعة القرآن الكريم من الرياض بث مباشر"
+  "url": "https://stream.radiojar.com/0tpy1h0kxtzuv",
+  "q": "إذاعة القرآن الكريم من الرياض بث مباشر",
+  "stations": [
+   {
+    "n": "إذاعة القرآن الكريم · السعودية",
+    "u": "https://stream.radiojar.com/0tpy1h0kxtzuv"
+   },
+   {
+    "n": "سعود الشريم",
+    "u": "https://backup.qurango.net/radio/saud_alshuraim"
+   },
+   {
+    "n": "صلاح البدير",
+    "u": "https://backup.qurango.net/radio/salah_albudair"
+   },
+   {
+    "n": "سعد الغامدي",
+    "u": "https://backup.qurango.net/radio/saad_alghamdi"
+   },
+   {
+    "n": "أحمد العجمي",
+    "u": "https://backup.qurango.net/radio/ahmad_alajmy"
+   },
+   {
+    "n": "خالد القحطاني",
+    "u": "https://backup.qurango.net/radio/khaled_alqahtani"
+   }
+  ]
  },
  "channels": [
   {
@@ -40,7 +67,8 @@
    "c": "بث الحرم النبوي",
    "col": "#103325",
    "logo": "dome",
-   "yt": "UCROKYPep-UuODNwyipe6JMw"
+   "yt": "UCROKYPep-UuODNwyipe6JMw",
+   "alt": 1
   },
   {
    "k": "arabiya",
@@ -56,7 +84,8 @@
    "c": "القناة العامة",
    "col": "#14382c",
    "logo": "palm",
-   "yt": "UC2mWeEHv9IY6i74okFMkGPw"
+   "yt": "UC2mWeEHv9IY6i74okFMkGPw",
+   "alt": 1
   }
  ]
 }

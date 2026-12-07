@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZON TV</title>
 <link rel="icon" href="icon.png">
+<script src="bg.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap">
 <style>
@@ -27,6 +28,7 @@ button,select{font:inherit;color:inherit}
 </style>
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
 <div class="wrap">
 
 <style>
@@ -45,6 +47,7 @@ button,select{font:inherit;color:inherit}
     <label class="pill" for="city">📍<select id="city" aria-label="المدينة"></select></label>
     <button class="pill" id="topen" type="button" hidden aria-pressed="false">🔥 وش ترند اليوم؟</button>
     <button class="pill" id="fs" type="button">⛶ ملء الشاشة</button>
+    <button class="pill" id="bgs" type="button">🖼 الخلفيات</button>
     <button class="pill" id="set" type="button">⚙ الإعدادات</button>
   </div>
 </header>
@@ -120,6 +123,26 @@ button,select{font:inherit;color:inherit}
 .empty{color:var(--mute);margin:8px 0}
 .mgrid.one{grid-template-columns:minmax(0,1fr)}
 [hidden]{display:none!important}
+#bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;display:none;pointer-events:none}
+html[data-bg=fire] #bg,html[data-bg=makkah] #bg,html[data-bg=nature] #bg{display:block}
+.wrap{position:relative;z-index:1}
+html[data-bg=fire] body,html[data-bg=makkah] body,html[data-bg=nature] body{background:#000}
+html[data-bg=fire] .clock,html[data-bg=fire] .pray,html[data-bg=fire] .panel,html[data-bg=makkah] .clock,html[data-bg=makkah] .pray,html[data-bg=makkah] .panel,html[data-bg=nature] .clock,html[data-bg=nature] .pray,html[data-bg=nature] .panel{background:rgba(4,14,18,.55);border-color:rgba(255,255,255,.14)}
+html[data-bg=fire] .pill,html[data-bg=makkah] .pill,html[data-bg=nature] .pill{background:rgba(4,14,18,.6)}
+html[data-bg=nature] .hi,html[data-bg=nature] .foot{text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.bgo{display:flex;flex-wrap:wrap;padding:24px max(4vw,16px)}
+.bgo button{width:calc(25% - 16px);margin:8px;border-radius:20px;border:2px solid var(--line);background:var(--card);padding:0 0 14px;cursor:pointer;overflow:hidden;font-size:18px;font-weight:600}
+.bgo button.on{border-color:var(--mint)}
+.bgo button:focus{outline:4px solid var(--mint)}
+.bgo i{display:block;height:120px;margin-bottom:12px}
+.bgo .b0 i{background:radial-gradient(120% 90% at 85% 0%,#0f3a3a 0%,#06191b 55%)}
+.bgo .b1 i{background:linear-gradient(0deg,#ffd166 0%,#ff7b00 25%,#b3260a 50%,#1a0603 85%)}
+.bgo .b2 i{background:linear-gradient(0deg,#e8e6e0 0%,#c7cad2 30%,#14254a 55%,#050b1f 100%)}
+.bgo .b3 i{background:linear-gradient(0deg,#3b7f49 0%,#7cc47f 30%,#bfe3f5 60%,#5aa9e6 100%)}
+@media(max-width:700px){.bgo button{width:calc(50% - 16px)}}
+.sts{display:flex;flex-wrap:wrap;justify-content:center;max-width:900px}
+.sts button{margin:5px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 18px;min-height:44px;cursor:pointer;font-size:16px}
+.sts button.on{background:var(--mint);color:#06191b;border-color:var(--mint)}
 .clk{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:#2a1a08;border:1px solid var(--gold);color:#ffe7b8;border-radius:20px;padding:14px 20px;font-size:17px;max-width:94vw}
 html.tv,html.tv body{height:100%;overflow:hidden}
 html.tv body{background:radial-gradient(120% 90% at 85% 0%,#0f3a3a 0%,var(--bg) 55%),var(--bg)}
@@ -540,20 +563,31 @@ let playing=false;
 async function play(src){if(!src||playing)return;playing=true;toast("⏳ جاري فتح البث…");let id=null;try{id=await resolveLive(src)}catch(e){}playing=false;$("toast").classList.remove("show");
  if(id){const vn=+(String(VERSION).split(".")[2]||0);if(vn>=8?inApp(id,"yt"):inApp("https://m.youtube.com/watch?v="+id,"live"))return;openLink("https://www.youtube.com/watch?v="+id);return}
  if(!N){openLink("https://www.youtube.com/"+ytPath(src)+"/live");return}
+ if(src.alt&&openAloula())return;
  toast("📡 "+esc(src.n||"القناة")+" ما تبث مباشر الحين، جرّب بعد شوي")}
+function openAloula(){if(!N||!N.appInfo)return false;let r=null;try{r=JSON.parse(N.appInfo(JSON.stringify({pk:[],nm:["الأولى","Aloula","AlOula","ALOULA"]}))||"null")}catch(e){}
+ if(r&&r.pkg){toast("📺 البث متاح في تطبيق الأولى الرسمي، جاري فتحه…");N.launch(r.pkg);return true}
+ toast("📺 هذا البث متاح في تطبيق <b>الأولى</b> الرسمي. ثبّته من المتجر واختر القناة منه.");if(N.openStore)setTimeout(()=>N.openStore("","Aloula"),2500);return true}
 if(N)document.documentElement.classList.add("native");
 
 /* ---------- config (remote, editable without app update) ---------- */
 const CONFIG_URL="https://zonuec.github.io/zon-tv/app/config.json";
 let CFG={
- live:{makkah:{k:"makkah",yt:"UCos52azQNBgW63_9uDJoPDA",h:"saudiqurantv",n:"الحرم المكي"},madinah:{k:"madinah",yt:"UCROKYPep-UuODNwyipe6JMw",n:"الحرم النبوي"}},
- radio:{url:"",q:"إذاعة القرآن الكريم من الرياض بث مباشر"},
+ live:{makkah:{k:"makkah",yt:"UCos52azQNBgW63_9uDJoPDA",h:"saudiqurantv",n:"الحرم المكي"},madinah:{k:"madinah",yt:"UCROKYPep-UuODNwyipe6JMw",n:"الحرم النبوي",alt:1}},
+ radio:{url:"https://stream.radiojar.com/0tpy1h0kxtzuv",q:"إذاعة القرآن الكريم من الرياض بث مباشر",stations:[
+  {n:"إذاعة القرآن الكريم · السعودية",u:"https://stream.radiojar.com/0tpy1h0kxtzuv"},
+  {n:"سعود الشريم",u:"https://backup.qurango.net/radio/saud_alshuraim"},
+  {n:"صلاح البدير",u:"https://backup.qurango.net/radio/salah_albudair"},
+  {n:"سعد الغامدي",u:"https://backup.qurango.net/radio/saad_alghamdi"},
+  {n:"أحمد العجمي",u:"https://backup.qurango.net/radio/ahmad_alajmy"},
+  {n:"خالد القحطاني",u:"https://backup.qurango.net/radio/khaled_alqahtani"}
+ ]},
  channels:[
   {k:"ekhbariya",n:"الإخبارية",c:"أخبار",col:"#123f4a",logo:"mic",h:"SaudiNewsTV"},
   {k:"makkah",n:"القرآن الكريم",c:"بث الحرم المكي",col:"#2a2418",logo:"kaaba",yt:"UCos52azQNBgW63_9uDJoPDA",h:"saudiqurantv"},
-  {k:"madinah",n:"السنة النبوية",c:"بث الحرم النبوي",col:"#103325",logo:"dome",yt:"UCROKYPep-UuODNwyipe6JMw"},
+  {k:"madinah",n:"السنة النبوية",c:"بث الحرم النبوي",col:"#103325",logo:"dome",yt:"UCROKYPep-UuODNwyipe6JMw",alt:1},
   {k:"arabiya",n:"العربية",c:"أخبار",col:"#3a1c22",logo:"tower",yt:"UCahpxixMCwoANAftn6IxkTg"},
-  {k:"saudi",n:"السعودية",c:"القناة العامة",col:"#14382c",logo:"palm",yt:"UC2mWeEHv9IY6i74okFMkGPw"}
+  {k:"saudi",n:"السعودية",c:"القناة العامة",col:"#14382c",logo:"palm",yt:"UC2mWeEHv9IY6i74okFMkGPw",alt:1}
  ]
 };
 getJSON(CONFIG_URL+"?t="+Date.now()).then(c=>{if(c&&typeof c==="object"){CFG=Object.assign(CFG,c);if(ovKind==="channels")$("ovBody").innerHTML=chView()}});
@@ -637,21 +671,26 @@ const shown={};let toastT;
 function toast(h){const t=$("toast");t.innerHTML=h;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),15000)}
 function checkAdhan(t,nowH,key){if(!S.adhan)return;[0,2,3,4,5].forEach(i=>{const k=key+i;if(nowH>=t[i]&&nowH<t[i]+2/60&&!shown[k]){shown[k]=1;showAdhan(NAMES[i],t[i])}if(S.pre&&nowH>=t[i]-10/60&&nowH<t[i]-9/60&&!shown[k+"p"]){shown[k+"p"]=1;toast(`🕌 باقي 10 دقائق على أذان <b>${NAMES[i]}</b>`)}})}
 function setsView(){const r=(id,t,d,dis)=>`<label class="sw" for="s_${id}"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" id="s_${id}" data-s="${id}" ${S[id]?"checked":""} ${dis?"disabled":""}></label>`;return `<div class="sets">${r("adhan","وضع الأذان","بطاقة على الشاشة إذا دخل وقت الصلاة")}${r("pre","تنبيه قبل الأذان","تنبيه صغير قبل الأذان بعشر دقائق",!S.adhan)}${r("weather","الطقس","حالة الجو جنب الساعة")}<label class="sw"><span><b>صوت الأذان</b><small>قريبًا في التحديث القادم</small></span><input type="checkbox" disabled></label><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px"><button class="go" type="button" id="tryA">جرّب بطاقة الأذان</button><button class="pill" type="button" id="tryP">جرّب تنبيه قبل الأذان</button></div><div class="about"><b>ZON TV</b><p>الإصدار ${esc(VERSION)} · تطوير <a class="xh" href="https://x.com/uec_0" data-ext="1"><span class="xb">X</span>@uec_0</a></p><p>جميع القنوات والشعارات والتطبيقات ملك لأصحابها، والبث من مصادرها الرسمية.</p><p class="num" style="direction:ltr;text-align:right;font-size:12px;opacity:.7">${esc((N&&N.webInfo?N.webInfo():navigator.userAgent).replace(/.*(Android [\d.]+).*?(Chrome\/[\d]+).*/,"$1 · $2"))}</p></div></div>`}
-let rOn=false,rTimer=0,rEnd=0;
+let rOn=false,rTimer=0,rEnd=0,rSt=0;
+const rUrl=()=>{const st=CFG.radio.stations||[];return st[rSt]?st[rSt].u:CFG.radio.url};
 const canRadio=()=>!!(N&&N.playAudio&&CFG.radio&&CFG.radio.url);
 function radioView(){const tl=rEnd?Math.max(0,Math.ceil((rEnd-Date.now())/60000)):0;if(!canRadio())return `<div class="radio"><svg class="big" viewBox="0 0 64 64">${LOGO.radio}</svg><h3>إذاعة القرآن الكريم</h3><div style="color:var(--mute)">البث الرسمي من الرياض</div><button class="go" type="button" id="rYt">▶ تشغيل البث</button></div>`;
- return `<div class="radio"><svg class="big" viewBox="0 0 64 64">${LOGO.radio}</svg><h3>إذاعة القرآن الكريم</h3><div style="color:var(--mute)">البث الرسمي من الرياض</div><div class="eq ${rOn?"on":""}">${Array.from({length:12},(_,i)=>`<i style="animation-delay:${(i*137%1000)/1000}s"></i>`).join("")}</div><button class="pbtn" type="button" id="rPlay" aria-label="${rOn?"إيقاف":"تشغيل"}">${rOn?"❚❚":"▶"}</button><div style="color:var(--mute);font-size:15px">إيقاف تلقائي${tl?` · باقي ${tl} دقيقة`:""}</div><div class="timers">${[[0,"بدون"],[30,"30 دقيقة"],[60,"ساعة"],[120,"ساعتين"]].map(x=>`<button type="button" data-t="${x[0]}" class="${rTimer===x[0]?"on":""}">${x[1]}</button>`).join("")}</div></div>`}
-function radio(on){rOn=on;if(on){N.playAudio(CFG.radio.url);rEnd=rTimer?Date.now()+rTimer*60000:0}else{N.stopAudio();rEnd=0}if(ovKind==="radio")$("ovBody").innerHTML=radioView()}
+ return `<div class="radio"><svg class="big" viewBox="0 0 64 64">${LOGO.radio}</svg><h3>إذاعة القرآن الكريم</h3><div class="sts">${(CFG.radio.stations||[]).map((x,i)=>`<button type="button" data-st="${i}" class="${i===rSt?"on":""}">${esc(x.n)}</button>`).join("")}</div><div class="eq ${rOn?"on":""}">${Array.from({length:12},(_,i)=>`<i style="animation-delay:${(i*137%1000)/1000}s"></i>`).join("")}</div><button class="pbtn" type="button" id="rPlay" aria-label="${rOn?"إيقاف":"تشغيل"}">${rOn?"❚❚":"▶"}</button><div style="color:var(--mute);font-size:15px">إيقاف تلقائي${tl?` · باقي ${tl} دقيقة`:""}</div><div class="timers">${[[0,"بدون"],[30,"30 دقيقة"],[60,"ساعة"],[120,"ساعتين"]].map(x=>`<button type="button" data-t="${x[0]}" class="${rTimer===x[0]?"on":""}">${x[1]}</button>`).join("")}</div></div>`}
+function radio(on){rOn=on;if(on){N.playAudio(rUrl());rEnd=rTimer?Date.now()+rTimer*60000:0}else{N.stopAudio();rEnd=0}if(ovKind==="radio")$("ovBody").innerHTML=radioView()}
 setInterval(()=>{if(rEnd&&Date.now()>=rEnd){rTimer=0;radio(false)}},5000);
 
 let ovKind="",ovFrom=null;
-const OVT={matches:"المباريات",channels:"القنوات",settings:"الإعدادات",radio:"إذاعة القرآن"};
-function openOv(k){if(!ovKind)ovFrom=document.activeElement;ovKind=k;$("ovTitle").textContent=OVT[k]||"البث المباشر";$("ovBody").innerHTML=k==="matches"?matchesView():k==="channels"?chView():k==="settings"?setsView():k==="radio"?radioView():liveView(k);$("ov").classList.add("show");document.body.style.overflow="hidden";const f=$("ovBody").querySelector("a,button,input:not([disabled])");(f||$("ovBack")).focus()}
-function closeOv(){$("ov").classList.remove("show");document.body.style.overflow="";ovKind="";if(ovFrom&&ovFrom.focus)ovFrom.focus()}
+const OVT={bgs:"الخلفيات",matches:"المباريات",channels:"القنوات",settings:"الإعدادات",radio:"إذاعة القرآن"};
+function openOv(k){if(!ovKind)ovFrom=document.activeElement;ovKind=k;$("ovTitle").textContent=OVT[k]||"البث المباشر";$("ovBody").innerHTML=k==="bgs"?bgView():k==="matches"?matchesView():k==="channels"?chView():k==="settings"?setsView():k==="radio"?radioView():liveView(k);$("ov").classList.add("show");window.__zonBgPaused=true;document.body.style.overflow="hidden";const f=$("ovBody").querySelector("a,button,input:not([disabled])");(f||$("ovBack")).focus()}
+function bgView(){const cur=document.documentElement.getAttribute("data-bg")||"none";return `<div class="bgo">${[["none","b0","الافتراضية"],["fire","b1","شبّة نار"],["makkah","b2","مكة المكرمة"],["nature","b3","طبيعة وزهور"]].map(x=>`<button type="button" data-bgm="${x[0]}" class="${x[1]} ${cur===x[0]?"on":""}"><i></i>${x[2]}</button>`).join("")}</div><p class="note">الخلفية تتحرك خلف الشاشة الرئيسية. على الأجهزة البطيئة اختر الافتراضية.</p>`}
+function setBg(m){if(window.zonBackground)window.zonBackground(m);else document.documentElement.setAttribute("data-bg",m);try{localStorage.setItem("bg",m)}catch(e){}}
+function closeOv(){$("ov").classList.remove("show");window.__zonBgPaused=false;document.body.style.overflow="";ovKind="";if(ovFrom&&ovFrom.focus)ovFrom.focus()}
 $("ovBack").addEventListener("click",closeOv);
 $("set").addEventListener("click",()=>openOv("settings"));
+$("bgs").addEventListener("click",()=>openOv("bgs"));
 $("ovBody").addEventListener("change",e=>{const i=e.target.closest("[data-s]");if(!i)return;S[i.dataset.s]=i.checked;saveS();renderWx();$("ovBody").innerHTML=setsView();const n=$("s_"+i.dataset.s);if(n)n.focus()});
 $("ovBody").addEventListener("click",e=>{const t=e.target;
+ const bgb=t.closest("[data-bgm]");if(bgb){setBg(bgb.dataset.bgm);closeOv();return}
  if(t.closest("#tryA")){closeOv();showAdhan("العصر",15);return}
  if(t.closest("#tryP")){toast(`🕌 باقي 10 دقائق على أذان <b>العصر</b>`);return}
  if(t.closest("#goLive")){play(CFG.live[t.closest("#goLive").dataset.live]);return}
@@ -661,6 +700,7 @@ $("ovBody").addEventListener("click",e=>{const t=e.target;
  if(t.closest("[data-ext]")){e.preventDefault();openLink(t.closest("[data-ext]").href);return}
  if(t.closest("#rYt")){if(!inApp("https://m.youtube.com/results?search_query="+encodeURIComponent(CFG.radio.q)+"&sp=EgJAAQ%253D%253D","page"))ytSearch(CFG.radio.q);return}
  if(t.closest("#rPlay")){radio(!rOn);$("rPlay")&&$("rPlay").focus();return}
+ const stb=t.closest("[data-st]");if(stb){rSt=+stb.dataset.st;radio(true);const b=$("ovBody").querySelector(`[data-st="${rSt}"]`);if(b)b.focus();return}
  const tm=t.closest("[data-t]");if(tm){rTimer=+tm.dataset.t;rEnd=rOn&&rTimer?Date.now()+rTimer*60000:0;$("ovBody").innerHTML=radioView();const b=$("ovBody").querySelector(`[data-t="${rTimer}"]`);if(b)b.focus();return}
  const l=t.closest("[data-lg]");if(l){lg=l.dataset.lg;$("ovBody").innerHTML=matchesView();const b=$("ovBody").querySelector(`[data-lg="${lg}"]`);if(b)b.focus()}});
 $("matches").addEventListener("click",e=>{if(e.target.closest("[data-th8]")){e.preventDefault();openTh()}});
@@ -691,6 +731,7 @@ syncTime();setInterval(syncTime,3600000);
 function fit(){const r=document.documentElement,on=innerWidth/innerHeight>=1.45&&innerWidth>=880,w=document.querySelector(".wrap");r.classList.toggle("tv",on);if(on){const sc=Math.min(innerWidth/1280,innerHeight/720);w.style.transform=`translate(${((innerWidth-1280*sc)/2).toFixed(1)}px,${((innerHeight-720*sc)/2).toFixed(1)}px) scale(${sc.toFixed(4)})`}else w.style.transform="";if(MATCHES)renderMatches()}
 addEventListener("resize",fit);fit();
 tick();setInterval(tick,1000);
+window.addEventListener("load",()=>{let b="none";try{b=localStorage.getItem("bg")||"none"}catch(e){}if(window.zonBackground)window.zonBackground(b)});
 onCity();loadTrends();loadLiveIds();setInterval(loadLiveIds,600000);
 setInterval(loadMatches,120000);setInterval(loadWx,1800000);setInterval(loadTrends,1800000);
 setTimeout(()=>{const f=document.querySelector(".app");if(f)f.focus({preventScroll:true})},300);
